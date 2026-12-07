@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antevê: veja quando vai faltar dinheiro, antes de faltar</title>
+<meta name="description" content="Empresa, contas pessoais e investimentos num lugar só, com o dia em que o seu caixa vai ficar negativo. 15 dias grátis, sem cartão.">
+<meta property="og:title" content="Antevê: veja quando vai faltar dinheiro, antes de faltar">
+<meta property="og:description" content="O dia em que o seu caixa fica negativo, com antecedência para agir. 15 dias grátis, sem cartão.">
+<meta property="og:type" content="website"><link rel="icon" type="image/png" href="img/anteve-simbolo-192.png"><link rel="apple-touch-icon" href="img/anteve-simbolo-512.png"><meta property="og:image" content="img/anteve-logo-horizontal-1200.png">
+<meta name="theme-color" content="#F8F7F3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--papel:#F8F7F3;--sup:#FFFFFF;--degrau:#EFEDE7;--linha:#E2DFD7;
+--tinta:#111A33;--t2:#4A5068;--t3:#666B7C;
+--sol:#FFC83D;--ent:#12855A;--ent-t:#0F7A52;--sai:#C8402F;--proj:#2F5BD3;
+--c-emp:#E6EEFB;--c-pes:#FBEDE1;--c-inv:#E3F3E8;
+--flutua:0 0 0 1px rgba(17,26,51,.05),0 2px 6px rgba(17,26,51,.05),0 10px 28px rgba(17,26,51,.08);
+--sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+--serif:'Bricolage Grotesque','IBM Plex Sans',system-ui,sans-serif;
+--saida-rapida:cubic-bezier(.23,1,.32,1);--entrada:cubic-bezier(.2,1,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 18px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400;text-wrap:balance}
+h1{font-size:clamp(42px,5.4vw,64px);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(32px,3.6vw,48px);line-height:1.08;letter-spacing:-.015em}
+h3{font-size:18px;font-weight:500;line-height:1.3}
+ul{padding:0;list-style:none}
+a{color:var(--proj);text-underline-offset:3px}
+.num,.v{font-variant-numeric:tabular-nums;white-space:nowrap}
+.in{max-width:1200px;margin-inline:auto;padding-inline:24px}
+.sec{padding-block:clamp(72px,9vw,120px)}
+.t2{color:var(--t2)}
+.amostra{font-size:14px;color:var(--t2)}
+.lead{font-size:20px;line-height:1.5;color:var(--t2);max-width:34em}
+.texto p+p{margin-top:16px}
+.texto p{max-width:36em}
+.ent{color:var(--ent-t)}.sai{color:var(--sai)}
+:focus-visible{outline:2px solid var(--proj);outline-offset:3px;border-radius:6px}
+.ck{width:18px;height:18px;flex:none;margin-top:4px;color:var(--tinta)}
+
+/* botões: contorno de 2px, sem sombra */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;border:2px solid var(--tinta);font:500 17px/1 var(--sans);color:var(--tinta);text-decoration:none;cursor:pointer;background:transparent;transition:background-color 150ms ease,transform 120ms ease;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--sol)}
+.btn.pri:hover{background:#FFD35F}
+.btn.sec:hover{background:rgba(17,26,51,.05)}
+.btn.peq{min-height:40px;padding:0 16px;font-size:15px}
+.sob{display:block;margin-top:12px;font-size:15px;color:var(--t2)}
+
+/* topo */
+.barra{position:sticky;top:0;z-index:20;background:rgba(248,247,243,0);transition:background-color 150ms ease,box-shadow 150ms ease}
+.barra.solida{background:var(--papel);box-shadow:0 1px 0 var(--linha)}
+.barra nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{height:26px;width:auto;display:block;color:var(--tinta)}
+.links{display:flex;align-items:center;gap:28px}
+.links a:not(.btn){color:var(--tinta);text-decoration:none;font-size:15px}
+.links a:not(.btn):hover{text-decoration:underline}
+
+/* hero */
+.hero{padding-block:clamp(40px,6vw,88px) clamp(72px,8vw,112px)}
+.hero .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.hero .copy{grid-column:1/span 5}
+.hero .tela{grid-column:7/span 6}
+.hero h1{max-width:11em}
+.hero .lead{margin-top:24px}
+.hero .acoes{margin-top:32px}
+.hero .exemplo{display:inline-block;margin-top:20px;font-size:16px;font-weight:500}
+.entra{animation:sobe 720ms var(--entrada) both}
+.entra.d2{animation-delay:90ms}
+@keyframes sobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* janela do app */
+.app{background:var(--sup);border-radius:16px;box-shadow:var(--flutua);overflow:hidden}
+.app-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linha);background:#FCFBF9}
+.ctx{display:flex;gap:4px;font-size:14px}
+.ctx span{padding:6px 10px;border-radius:6px;color:var(--t2)}
+.ctx span.on{background:var(--c-emp);color:var(--tinta);font-weight:500}
+.tag-ex{font-size:12px;color:var(--t2);border:1px solid var(--linha);border-radius:6px;padding:3px 8px}
+.app-body{padding:24px 24px 20px}
+.rot{font-size:14px;color:var(--t2);display:flex;align-items:center;gap:6px}
+.grande{font-size:clamp(40px,4.4vw,48px);font-weight:500;letter-spacing:-.01em;line-height:1;margin-top:8px;font-variant-numeric:tabular-nums}
+.grande small{font-size:.42em;font-weight:500;color:var(--t2);margin-left:6px;letter-spacing:0}
+.app .frase{margin-top:10px;font-size:16px;color:var(--t2);max-width:30em}
+.graf-l{position:relative;margin-top:20px;height:180px}
+.graf-l svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.marca{position:absolute;top:0;transform:translateX(-50%);font-size:12px;font-weight:500;color:var(--sai);background:var(--sup);padding:0 4px;white-space:nowrap}
+.eixo-x{display:flex;justify-content:space-between;font-size:12px;color:var(--t3);margin-top:8px;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid var(--linha);margin-top:20px;padding-top:16px}
+.stats p{font-size:13px;color:var(--t2)}
+.stats b{display:block;font-size:18px;font-weight:500;margin-top:2px;font-variant-numeric:tabular-nums}
+.stats small{display:block;font-size:13px;color:var(--t2)}
+.legenda{margin-top:12px}
+
+/* dor */
+.dor .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.dor .texto{grid-column:1/span 5}
+.dor .texto h2{margin-bottom:24px}
+.dor .lado{grid-column:7/span 6}
+.lane{padding:24px 0;border-top:1px solid var(--linha)}
+.lane:last-of-type{border-bottom:1px solid var(--linha)}
+.lane h3{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.lane .custo{font-size:22px;font-weight:500}
+.lane.sem .custo{color:var(--sai)}.lane.com .custo{color:var(--ent-t)}
+.lane>p{margin-top:8px;font-size:16px;color:var(--t2)}
+.trilha{position:relative;height:2px;background:var(--linha);margin:36px 8px 30px}
+.trilha .m{position:absolute;top:50%;width:10px;height:10px;border-radius:50%;background:var(--tinta);transform:translate(-50%,-50%)}
+.trilha .m span{position:absolute;top:14px;font-size:13px;white-space:nowrap;color:var(--t2);font-variant-numeric:tabular-nums}
+.trilha .m.ini span{left:-2px}.trilha .m.fim span{right:-2px}
+.lane.sem .m.fim{background:var(--sai)}.lane.com .m.fim{background:var(--ent)}
+.lane.com .m.ini{background:var(--sol);box-shadow:0 0 0 2px var(--tinta)}
+.lane ul{margin-top:8px}
+.lane li{display:flex;justify-content:space-between;gap:16px;font-size:15px;padding:8px 0;border-top:1px dashed var(--linha)}
+.lane li b{font-weight:500}
+.dor .amostra{margin-top:16px}
+
+/* seção pinada: o dia do vermelho */
+.pin{position:relative;height:320vh;height:320svh;background:var(--sup);border-block:1px solid var(--linha)}
+.pin-in{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center}
+.pin-in .in{width:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.pin-txt{grid-column:1/span 4;display:grid}
+.pin-txt .pp{grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity 250ms var(--saida-rapida),transform 250ms var(--saida-rapida)}
+.pin-txt .pp.on{opacity:1;transform:none}
+.pin-txt h2{font-size:clamp(30px,3.2vw,44px)}
+.pin-txt p{margin-top:16px;color:var(--t2);font-size:18px}
+.pin-graf{grid-column:6/span 7}
+.leitura{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-variant-numeric:tabular-nums}
+.leitura b{font-size:clamp(32px,3.4vw,44px);font-weight:500;letter-spacing:-.01em;line-height:1}
+.leitura span{font-size:15px;color:var(--t2)}
+.leitura.neg b{color:var(--sai)}
+.pin .graf-l{height:clamp(200px,34vh,320px)}
+.avisos{position:relative;margin-top:20px;min-height:132px}
+.aviso{position:absolute;inset:0 0 auto 0;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:10px;opacity:0;transform:translateY(8px);transition:opacity 250ms var(--saida-rapida),transform 250ms var(--saida-rapida)}
+.aviso.on{opacity:1;transform:none}
+.aviso.mal{background:#FBEDEA}
+.aviso.bem{background:var(--c-inv)}
+.aviso svg{width:64px;flex:none}
+.aviso b{display:block;font-weight:500}
+.aviso p{font-size:16px;color:var(--t2);margin-top:2px}
+.pin.fim{height:auto}
+.pin.fim .pin-in{position:static;height:auto;padding-block:clamp(72px,9vw,120px)}
+.pin.fim .pin-txt{display:block}
+.pin.fim .pin-txt .pp{opacity:1;transform:none}
+.pin.fim .pin-txt .pp+.pp{margin-top:28px}
+.pin.fim .pin-txt .pp+.pp h2{font-size:26px}
+.pin.fim .avisos{min-height:0;display:grid;gap:12px}
+.pin.fim .aviso{position:static;opacity:1;transform:none}
+
+/* como funciona + exemplo */
+.como .topo-c{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.como h2{grid-column:1/span 5}
+.passos{grid-column:7/span 6;display:grid;gap:20px}
+.passos li{font-size:18px;color:var(--t2)}
+.passos li b{color:var(--tinta);font-weight:500}
+.prev{margin-top:56px;background:var(--sup);border-radius:16px;border:1px solid var(--linha)}
+.prev .topo-p{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:16px 20px;border-bottom:1px solid var(--linha)}
+.seg{display:inline-flex;gap:2px;padding:3px;background:var(--degrau);border-radius:10px}
+.seg button{font:500 15px/1 var(--sans);color:var(--t2);background:transparent;border:1px solid transparent;border-radius:7px;min-height:38px;padding:0 14px;cursor:pointer;transition:background-color 150ms ease,color 150ms ease}
+.seg button:active{transform:scale(.97)}
+.seg button[aria-pressed=true]{background:var(--sup);color:var(--tinta);border-color:var(--linha)}
+.modo-txt{font-size:15px;color:var(--t2)}
+.corpo{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.corpo>div:first-child{padding:24px;border-right:1px solid var(--linha);display:flex;flex-direction:column;gap:24px}
+.vermelho .gr{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.vermelho .gr b{font-size:48px;font-weight:500;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.vermelho.mal .gr b{color:var(--sai)}.vermelho.bem .gr b{color:var(--ent-t)}
+.vermelho .gr span{color:var(--t2);font-size:16px}
+.vermelho .frase{margin-top:10px;font-size:16px;color:var(--t2)}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--linha);padding-top:20px}
+.dupla b{display:block;font-size:22px;font-weight:500;margin-top:4px;font-variant-numeric:tabular-nums}
+.dupla small{display:block;font-size:13px;color:var(--t2)}
+.aj{position:relative;display:inline-flex}
+.q{position:relative;width:20px;height:20px;border-radius:50%;border:1px solid var(--linha);background:var(--sup);font:500 12px/1 var(--sans);color:var(--t2);cursor:pointer;padding:0}
+.q::after{content:"";position:absolute;inset:-12px}
+.tip{position:absolute;z-index:5;top:28px;left:-8px;width:min(260px,70vw);padding:12px 14px;background:var(--sup);border-radius:10px;box-shadow:var(--flutua);font-size:14px;line-height:1.45;color:var(--tinta);opacity:0;transform:scale(.96);transform-origin:12px 0;pointer-events:none;transition:opacity 150ms var(--saida-rapida),transform 150ms var(--saida-rapida)}
+.aj.on .tip{opacity:1;transform:none;pointer-events:auto}
+.dupla>div:last-child .tip{left:auto;right:-8px;transform-origin:calc(100% - 12px) 0}
+.graf{padding:20px 24px 24px}
+.graf .cab{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--t2)}
+.chave{display:flex;gap:14px;flex-wrap:wrap}
+.chave span{display:inline-flex;align-items:center;gap:6px}
+.chave i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.area-g{position:relative;display:grid;grid-template-columns:52px 1fr;gap:8px;margin-top:14px}
+.eixo{position:relative;height:200px;font-size:12px;color:var(--t3);font-variant-numeric:tabular-nums}
+.eixo span{position:absolute;right:0;transform:translateY(-50%);white-space:nowrap}
+.dias{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px}
+.dia{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:transparent;padding:0;cursor:pointer;font:400 11px/1 var(--sans);color:var(--t3)}
+.dia .ar{position:relative;display:block;width:100%;height:200px;border-radius:4px;transition:background-color 150ms ease}
+.dia:hover .ar{background:var(--degrau)}
+.dia .zl{position:absolute;left:0;right:0;height:1px;background:rgba(17,26,51,.35)}
+.dia .bar{position:absolute;left:18%;right:18%;background:#BFCBEF;border-radius:2px}
+.dia.neg .bar{background:var(--sai)}
+.dia[aria-pressed=true] .ar{background:var(--degrau)}
+.dia[aria-pressed=true] .bar{box-shadow:0 0 0 2px var(--tinta)}
+.dia[aria-pressed=true]>span:last-child{color:var(--tinta);font-weight:700}
+.dia-det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:20px;border-top:1px solid var(--linha);padding-top:16px}
+.dia-det .rot{color:var(--tinta);font-weight:500;font-size:15px}
+.mov{margin-top:8px}
+.mov li{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:6px 0;border-bottom:1px dashed var(--linha)}
+.mov li:first-child,.mov li:last-child{color:var(--t2)}
+.mov li:last-child{border-bottom:0;font-weight:500;color:var(--tinta)}
+.mov .e{color:var(--ent-t)}.mov .s{color:var(--sai)}
+.dica{display:flex;gap:12px;align-items:flex-start;background:var(--papel);border-radius:10px;padding:14px 16px;font-size:15px;color:var(--t2)}
+.dica svg{width:52px;flex:none}
+
+/* canais */
+.canais .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.canais .texto{grid-column:1/span 5}
+.canais .texto h2{margin-bottom:24px}
+.canais .soma{margin-top:24px;font-size:18px}
+.canais .soma b{font-weight:500}
+.canais .lista{grid-column:7/span 6}
+.chave2{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--t2);margin:8px 0 16px}
+.chave2 span{display:inline-flex;align-items:center;gap:6px}
+.chave2 i{display:inline-block;width:12px;height:10px;border-radius:2px}
+.canal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--linha)}
+.canal:last-child{border-bottom:1px solid var(--linha)}
+.canal .cn b{font-weight:500}
+.canal .cn span{display:block;font-size:14px;color:var(--t2)}
+.canal .cv{text-align:right}
+.canal .cv b{font-weight:500;font-size:20px;font-variant-numeric:tabular-nums}
+.canal .cv span{display:block;font-size:14px;color:var(--sai);font-variant-numeric:tabular-nums}
+.canal .barra2{grid-column:1/-1;display:flex;height:10px;border-radius:3px;overflow:hidden;margin-top:6px}
+.canal .rec{background:var(--tinta)}
+.canal .tx{background:repeating-linear-gradient(135deg,var(--sai) 0 3px,#E8A398 3px 6px)}
+.canal .cq{grid-column:1/-1;font-size:14px;color:var(--t2)}
+.lista .amostra{margin-top:16px}
+
+/* pilares */
+.pilares h2{max-width:14em}
+.pilares .intro{margin-top:16px;max-width:34em;color:var(--t2);font-size:18px}
+.pil{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;margin-top:48px}
+.pi{border-radius:16px;padding:32px}
+.pi.emp{grid-column:1/span 7;background:var(--c-emp)}
+.pi.pes{grid-column:8/span 5;background:var(--c-pes)}
+.pi.inv{grid-column:1/-1;background:var(--c-inv);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+.pi h3{font-family:var(--serif);font-size:30px;font-weight:400;letter-spacing:-.01em}
+.pi .res{margin-top:8px;font-size:17px;color:var(--t2);max-width:30em}
+.mini{background:var(--sup);border-radius:10px;padding:16px 18px;margin-top:24px;font-size:15px}
+.pi.inv .mini{margin-top:0}
+.mini .lin{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--degrau)}
+.mini .lin:last-child{border-bottom:0}
+.mini .lin span{color:var(--t2)}
+.mini b{font-weight:500;font-variant-numeric:tabular-nums}
+.mini .pos{color:var(--ent-t)}
+.fluxo{display:flex;align-items:center;gap:10px}
+.fluxo .bx{border:1px solid var(--linha);border-radius:6px;padding:6px 12px;font-weight:500}
+.fluxo svg{flex:1;height:20px}
+.mini .tr{height:8px;border-radius:4px;background:var(--degrau);overflow:hidden;margin:4px 0 8px}
+.mini .tr i{display:block;height:100%;width:66.6%;background:var(--ent)}
+.pi ul{margin-top:24px;display:grid;gap:10px}
+.pi li{display:flex;gap:10px;font-size:16px}
+.juntos{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:28px;font-size:17px;color:var(--t2)}
+.chip{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--tinta);color:var(--tinta);font-size:14px;font-weight:500}
+
+/* diferenciais */
+.dif-sec h2{max-width:15em}
+.dif{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:48px;align-items:start}
+.chat{grid-column:1/span 5;background:var(--sup);border:1px solid var(--linha);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;position:sticky;top:88px}
+.chat .eu{align-self:flex-end;max-width:85%;background:var(--tinta);color:var(--papel);padding:10px 14px;border-radius:14px 14px 4px 14px;font-size:16px}
+.chat .ele{display:flex;gap:10px;align-items:flex-end;max-width:92%}
+.chat .ele svg{width:40px;flex:none}
+.chat .ele p{background:var(--degrau);padding:10px 14px;border-radius:14px 14px 14px 4px;font-size:16px}
+.chat .r{color:var(--sai);font-weight:500}.chat .ok{color:var(--ent-t);font-weight:500}
+.grupos{grid-column:7/span 6}
+.grupo+.grupo{margin-top:40px}
+.grupo h3{font-size:14px;color:var(--t2);font-weight:500;padding-bottom:10px;border-bottom:1px solid var(--tinta)}
+.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--linha)}
+.feat .cart b{display:block;font-weight:500}
+.feat .cart span{display:block;font-size:14px;color:var(--t2);margin-top:2px}
+.feat .cart .r{display:inline;color:var(--sai);font-weight:500;margin:0}
+.feat .cart .v{display:inline;color:var(--ent-t);font-weight:500;margin:0}
+.feat p{font-size:16px;color:var(--t2)}
+.novo{display:inline-block;margin-left:8px;font-size:12px;font-weight:500;color:var(--tinta);border:1px solid var(--tinta);border-radius:6px;padding:1px 6px;vertical-align:2px}
+
+/* para quem */
+.quem{background:var(--degrau)}
+.tabs{display:flex;gap:4px;margin-top:32px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #D6D2C8}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:500 16px/1 var(--sans);color:var(--t2);background:transparent;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:14px 14px;cursor:pointer;transition:color 150ms ease}
+.tabs button:hover{color:var(--tinta)}
+.tabs button[aria-selected=true]{color:var(--tinta);border-bottom-color:var(--tinta)}
+.tabpanel{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:40px}
+.tabpanel .exemplo{grid-column:1/span 7;font-family:var(--serif);font-size:clamp(24px,2.4vw,30px);line-height:1.25;letter-spacing:-.005em}
+.tabpanel .exemplo small{display:block;margin-top:16px;font-family:var(--sans);font-size:17px;line-height:1.5;color:var(--t2);letter-spacing:0}
+.tabpanel ul{grid-column:9/span 4;display:grid;gap:12px;align-content:start}
+.tabpanel li{display:flex;gap:10px;font-size:16px}
+
+/* segurança */
+.seg-sec .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.seg-sec h2{grid-column:1/span 5}
+.seg-sec dl{grid-column:7/span 6;margin:0}
+.seg-sec dt{font-weight:500;padding-top:16px;border-top:1px solid var(--linha)}
+.seg-sec dd{margin:4px 0 20px;color:var(--t2);font-size:16px}
+
+/* preço */
+.preco{background:var(--tinta);color:var(--papel)}
+.preco .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.preco .esq{grid-column:1/span 6}
+.preco h2{max-width:13em}
+.comp{margin-top:32px}
+.comp li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(248,247,243,.14);font-size:16px;color:#C9CCD6}
+.comp li .num{color:var(--papel)}
+.comp li.tot{color:var(--papel)}
+.comp li.tot s{color:#C9CCD6}
+.comp li.nosso{border-bottom:0;color:var(--papel);font-weight:500;font-size:18px}
+.comp li.nosso .num{color:var(--sol)}
+.preco .fonte{margin-top:12px;font-size:14px;color:#AEB2C0}
+.plano{grid-column:8/span 5;background:var(--papel);color:var(--tinta);border-radius:16px;padding:28px}
+.plano .cab{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.plano h3{font-size:18px}
+.plano .valor{margin-top:24px;font-size:56px;font-weight:500;letter-spacing:-.015em;line-height:1;font-variant-numeric:tabular-nums}
+.plano .valor small{font-size:18px;color:var(--t2);font-weight:400;letter-spacing:0;margin-left:4px}
+.plano .cobra{margin-top:10px;font-size:16px;color:var(--t2)}
+.plano .econ{margin-top:4px;font-size:16px}
+.plano .econ b{font-weight:500;color:var(--ent-t)}
+.plano ul{margin:24px 0;display:grid;gap:10px;border-top:1px solid var(--linha);padding-top:20px}
+.plano li{display:flex;gap:10px;font-size:16px}
+.plano .btn{width:100%}
+.plano .nota{margin-top:12px;font-size:15px;color:var(--t2);text-align:center}
+.toast{margin-top:8px;font-size:15px;font-weight:500;text-align:center;min-height:1px}
+.cond{margin-top:12px;font-size:13px;color:var(--t2);border-top:1px solid var(--linha);padding-top:12px}
+
+/* dúvidas */
+.faq .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.faq .esq{grid-column:1/span 4}
+.faq .esq p{margin-top:16px;font-size:16px;color:var(--t2)}
+.faq .lista-q{grid-column:6/span 7}
+details{border-bottom:1px solid var(--linha)}
+.faq details:first-child{border-top:1px solid var(--linha)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:500;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(var(--tinta),var(--tinta)) center/12px 2px no-repeat,linear-gradient(var(--tinta),var(--tinta)) center/2px 12px no-repeat;transition:transform 200ms var(--saida-rapida)}
+details[open]>summary::after{transform:rotate(45deg)}
+details>p,details>div{padding:0 0 20px;color:var(--t2);font-size:16px;max-width:40em}
+
+/* final */
+.final .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
+.final .copy{grid-column:1/span 8;display:flex;gap:24px;align-items:flex-end}
+.final .copy svg{width:120px;flex:none}
+.final h2{font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacing:-.02em}
+.final .copy p{margin-top:12px;font-size:20px;color:var(--t2)}
+.final .cta{grid-column:9/span 4;justify-self:end;text-align:right}
+
+/* rodapé */
+footer{border-top:1px solid var(--linha);padding-block:48px 64px;font-size:14px;color:var(--t2)}
+footer p+p{margin-top:10px}
+footer p{max-width:60em}
+footer details{margin-top:12px;border:0}
+footer summary{display:inline-flex;padding:8px 0;font-weight:500;color:var(--tinta)}
+footer summary::after{display:none}
+footer .legal{padding:4px 0 8px;font-size:14px;max-width:62em}
+footer .legal p,footer .legal li{margin-top:8px}
+footer .legal ul{list-style:disc;padding-left:20px}
+.vazio{background:#FFF1C2;color:var(--tinta);padding:0 4px;border-radius:3px}
+
+@media (max-width:960px){
+ .hero .copy,.hero .tela,.dor .texto,.dor .lado,.pin-txt,.pin-graf,.como h2,.passos,.canais .texto,.canais .lista,.pi.emp,.pi.pes,.chat,.grupos,.tabpanel .exemplo,.tabpanel ul,.seg-sec h2,.seg-sec dl,.calc .texto,.calc .caixa,.nao .texto,.nao ul,.preco .esq,.plano,.faq .esq,.faq .lista-q,.final .copy,.final .cta{grid-column:1/-1}
+ .hero .tela{margin-top:24px}
+ .dor .lado,.canais .lista,.passos,.seg-sec dl,.faq .lista-q,.calc .caixa,.nao ul{margin-top:16px}
+ .pi.inv{grid-template-columns:1fr}
+ .chat{position:static}
+ .grupos{margin-top:16px}
+ .plano{margin-top:24px}
+ .final .cta{justify-self:start;text-align:left}
+ .corpo{grid-template-columns:1fr}
+ .corpo>div:first-child{border-right:0;border-bottom:1px solid var(--linha)}
+}
+@media (max-width:720px){
+ body{font-size:17px}
+ .in{padding-inline:20px}
+ .links a:not(.btn){display:none}
+ .lead{font-size:18px}
+ .btn{min-height:48px}
+ .hero .acoes .btn{width:100%}
+ .app-body{padding:18px 16px 16px}
+ .stats{grid-template-columns:1fr 1fr}
+ .stats>div:last-child{grid-column:1/-1}
+ .ctx span{padding:6px 8px}
+ .graf-l{height:150px}
+ .pin-in .in{gap:12px}
+ .pin-txt h2{font-size:26px}
+ .pin-txt p{font-size:16px;margin-top:8px}
+ .pin .graf-l{height:min(28svh,200px)}
+ .avisos{min-height:148px;margin-top:14px}
+ .aviso svg{width:44px}
+ .aviso p{font-size:15px}
+ .leitura b{font-size:30px}
+ .pi{padding:24px 20px}
+ .feat{grid-template-columns:1fr;gap:6px}
+ .area-g{grid-template-columns:1fr}
+ .eixo{display:none}
+ .dias{gap:1px}
+ .dia{font-size:9px}
+ .dia>span:last-child{visibility:hidden}
+ .dia:nth-child(5n+1)>span:last-child,.dia[aria-pressed=true]>span:last-child{visibility:visible}
+ .dia .ar{height:160px}
+ .dia-det{grid-template-columns:1fr}
+ .final .copy{flex-direction:column;align-items:flex-start}
+ .final .copy svg{width:88px}
+ .plano{padding:22px 18px}
+ .plano .valor{font-size:46px}
+}
+/* calculadora */
+.calc .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.calc .texto{grid-column:1/span 5}
+.calc .caixa{grid-column:7/span 6;background:var(--sup);border:1px solid var(--linha);border-radius:16px;padding:28px}
+.calc form{display:grid;gap:16px}
+.calc label{display:grid;gap:6px;font-size:16px;font-weight:500}
+.calc label small{font-weight:400;color:var(--t2);font-size:14px}
+.calc .campo{display:flex;align-items:center;border:1px solid var(--linha);border-radius:10px;background:var(--papel);min-height:48px;padding-inline:14px}
+.calc .campo:focus-within{border-color:var(--tinta)}
+.calc .campo span{color:var(--t2);margin-right:8px}
+.calc input{flex:1;min-width:0;border:0;background:transparent;font:500 18px/1 var(--sans);color:var(--tinta);font-variant-numeric:tabular-nums;outline:none}
+.calc .res{margin-top:24px;padding-top:20px;border-top:1px solid var(--linha)}
+.calc .res .rot{font-size:15px;color:var(--t2)}
+.calc .res .quando{font-family:var(--serif);font-size:clamp(36px,4vw,52px);line-height:1.05;margin-top:4px}
+.calc .res .quando.ok{color:var(--ent-t)}
+.calc .res .det{margin-top:8px;font-size:16px;color:var(--t2)}
+.calc .res .det b{color:var(--sai);font-weight:500}
+.calc .caixa .amostra{margin-top:16px}
+/* o que não faz */
+.nao .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.nao .texto{grid-column:1/span 5}
+.nao ul{grid-column:7/span 6}
+.nao li{padding:16px 0;border-top:1px solid var(--linha)}
+.nao li b{display:block;font-weight:500}
+.nao li span{color:var(--t2);font-size:16px}
+/* linha do tempo do teste */
+.tempo{margin-top:48px}
+.tempo h3{font-size:18px;font-weight:500}
+.tempo ol{margin-top:16px;display:grid;gap:0}
+.tempo li{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:14px 0;border-top:1px solid rgba(248,247,243,.14);font-size:16px;color:#C9CCD6}
+.tempo li b{color:var(--papel);font-weight:500}
+
+/* ===== celular primeiro (Dec 6) ===== */
+.barra.aberto{background:var(--papel);box-shadow:0 1px 0 var(--linha)}
+.menu-b{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;border:0;background:transparent;color:var(--tinta);border-radius:10px;cursor:pointer}
+.menu-b:active{transform:scale(.95)}
+.menu-m{position:absolute;left:0;right:0;top:100%;background:var(--papel);border-bottom:1px solid var(--linha);padding-bottom:8px}
+.menu-m a{display:flex;align-items:center;min-height:52px;border-top:1px solid var(--linha);color:var(--tinta);text-decoration:none;font-size:18px;font-weight:500}
+.menu-m a:first-child{border-top:0}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:12px}
+.hero .sob{margin-top:14px;font-size:15px}
+.btn.pri:focus-visible,.btn.sec:focus-visible{outline-offset:3px}
+.inclui{border:0;margin:24px 0}
+.inclui>summary{padding:14px 0;border-top:1px solid var(--linha);font-size:16px}
+.plano .inclui ul{margin:0;border-top:1px solid var(--linha)}
+@media (min-width:721px){.inclui>summary{display:none}.plano .inclui ul{margin-top:0}}
+@media (max-width:720px){
+ .barra nav{height:56px}
+ html{scroll-padding-top:64px}
+ .menu-b{display:inline-flex}
+ .links{gap:8px}
+ .logo{height:24px}
+ .sec{padding-block:64px}
+ h1{font-size:clamp(34px,9.4vw,40px);line-height:1.08}
+ h2{font-size:clamp(28px,7.6vw,32px);line-height:1.12}
+ .lead{font-size:17px;line-height:1.55}
+ .hero{padding-block:20px 56px}
+ .hero .lead{margin-top:16px}
+ .hero .acoes{flex-direction:column;gap:10px;margin-top:24px}
+ .hero .acoes .btn{width:100%}
+ .hero .sob{margin-top:10px;font-size:13px;text-align:center}
+ .hero .tela{margin-top:32px;margin-right:-20px}
+ .hero .app{border-radius:16px 0 0 16px}
+ .grande{font-size:44px}
+ .texto p,.dor .texto p{font-size:17px;line-height:1.6}
+ .lane .custo{font-size:19px}
+ .pin{height:240vh;height:240svh}
+ .pin-in{padding-top:56px}
+ .pin.fim .pin-in{padding-block:64px}
+ .tabs{gap:8px;border-bottom:0;margin-inline:-20px;padding:0 20px 4px}
+ .tabs button{border:1px solid var(--linha);border-radius:999px;margin:0;min-height:44px;padding:0 16px;font-size:15px;background:var(--papel)}
+ .tabs button[aria-selected=true]{border-color:var(--tinta);background:var(--sup)}
+ .tabpanel{margin-top:28px}
+ .tabpanel .exemplo{font-size:22px}
+ .pil{margin-top:32px;gap:12px}
+ .pi h3{font-size:26px}
+ .dif{margin-top:32px}
+ .prev{margin-top:40px;margin-inline:-20px;border-radius:0;border-inline:0}
+ .calc .caixa{padding:20px 18px}
+ .preco .in{row-gap:0}
+ .preco .esq{display:contents}
+ .preco .esq>*{grid-column:1/-1}
+ .preco .plano{order:1}
+ .preco .tempo{order:2;margin-top:40px}
+ .comp li{font-size:15px}
+ .comp li.nosso{font-size:17px}
+ .final h2{font-size:clamp(34px,9.4vw,40px)}
+ .final .cta{width:100%}
+ .final .cta .btn{width:100%}
+ .final .cta .sob{font-size:13px;text-align:center}
+ summary{min-height:52px;padding:14px 0}
+ footer{padding-block:40px 48px}
+}
+@media (min-width:961px){
+ .hero .copy{grid-column:1/span 6}
+ .hero .tela{grid-column:7/span 6}
+}
+/* ===== v7 Claude Design: Horizonte (Dec 6) ===== */
+:root{--serif:'Bricolage Grotesque','IBM Plex Sans',system-ui,sans-serif;--neg-esc:#FF7A6B;--pos-esc:#4FD39A;--proj-esc:#8FB0FF;--t2-esc:#B8BED0}
+h1,h2,.pi h3,.tabpanel .exemplo,.calc .res .quando{font-family:var(--serif);font-weight:800;font-variation-settings:'opsz' 96;letter-spacing:-.035em}
+.tabpanel .exemplo{font-weight:600;letter-spacing:-.015em}
+h1{line-height:.98}h2{line-height:1.02}
+.grande,.valor,.leitura b,.vermelho .gr b,.lane .custo,.stats b{font-family:var(--serif);font-weight:800;font-variation-settings:'opsz' 96;letter-spacing:-.03em}
+.btn{border-radius:14px;min-height:54px}
+.btn.pri{font-weight:700}
+.btn.peq{min-height:44px}
+/* herói: o app vira painel noite */
+.hero .app{background:var(--tinta);color:var(--papel);box-shadow:none;border-radius:22px}
+.hero .app-top{background:transparent;border-bottom-color:#2C3654}
+.hero .ctx span{color:var(--t2-esc)}
+.hero .ctx span.on{background:#26304D;color:var(--papel)}
+.hero .tag-ex{color:var(--t2-esc);border-color:#3A4466}
+.hero .rot{color:var(--sol);font-weight:700}
+.hero .grande{font-size:clamp(96px,10vw,132px);line-height:.9}
+.hero .grande small{color:var(--t2-esc);font-family:var(--sans);font-weight:500;letter-spacing:0}
+.hero .app .frase,.hero .eixo-x,.hero .stats p,.hero .stats small{color:var(--t2-esc)}
+.hero .stats{border-top-color:#2C3654}
+.hero .stats b.sai{color:var(--neg-esc)}.hero .stats b.ent{color:var(--pos-esc)}
+.hero .graf-l svg line[stroke="#111A33"],.pin .graf-l svg line[stroke="#111A33"]{stroke:#F8F7F3}
+.hero .graf-l svg path[stroke="#2F5BD3"],.pin .graf-l svg path[stroke="#2F5BD3"]{stroke:var(--proj-esc)}
+.hero .graf-l svg path[stroke="#12855A"],.pin .graf-l svg path[stroke="#12855A"]{stroke:var(--pos-esc)}
+.hero .graf-l svg path[fill="#C8402F"],.pin .graf-l svg path[fill="#C8402F"]{fill:var(--neg-esc);fill-opacity:.22}
+.hero .graf-l svg line[stroke="#C8402F"],.pin .graf-l svg line[stroke="#C8402F"]{stroke:var(--neg-esc)}
+.hero .marca,.pin .marca{background:var(--tinta);color:var(--neg-esc)}
+/* dor: dois painéis */
+.lane{border:0;border-radius:20px;padding:24px;margin-top:12px}
+.lane:last-of-type{border-bottom:0}
+.lane.sem{background:#FBE9E5}.lane.com{background:#E2F2E8}
+.lane .custo{font-size:clamp(36px,4vw,52px);line-height:1}
+.lane.sem .custo{color:#B23324}
+.lane li{border-top-color:rgba(17,26,51,.12)}
+/* faixa escura do "dia em que o dinheiro acaba" */
+.pin{background:var(--tinta);color:var(--papel);border-block:0}
+.pin-txt p,.leitura span,.pin .eixo-x{color:var(--t2-esc)}
+.leitura.neg b{color:var(--neg-esc)}
+.pin .aviso.mal{background:#2A1E2A}.pin .aviso.bem{background:#17332D}
+.pin .aviso p{color:var(--t2-esc)}
+/* calculadora */
+.calc .caixa{border:2px solid var(--tinta);border-radius:22px}
+.calc .res .quando{font-size:clamp(48px,6vw,72px)}
+/* preço */
+.plano{border-top:10px solid var(--sol);border-radius:22px}
+.plano .valor{font-size:clamp(62px,7vw,84px);line-height:.95}
+/* final */
+.final h2{font-size:clamp(46px,7vw,96px);line-height:.95}
+@media (max-width:720px){
+ .hero .tela{margin-right:calc(-1 * 20px)}
+ .hero .app{border-radius:22px 0 0 22px}
+ .hero .grande{font-size:96px}
+}
+
+/* ===== v7.2 regras visuais do Pedro Pinto (Dec 6) =====
+   V1: sem preto/branco puro (#1A1A1A e #FAFAF7); uma cor forte só onde se clica. V4 Fitts: botão principal perto do polegar. Von Restorff: um destaque só. */
+:root{--papel:#FAFAF7;--sup:#FFFEFB;--tinta:#1A1A1A;--noite:#111A33}
+.preco,.pin,.hero .app{background:var(--noite)}
+.pin .marca{background:var(--noite)}
+.hero .rot{color:var(--neg-esc)}
+.lane.com .m.ini{background:var(--papel);box-shadow:0 0 0 2px var(--tinta)}
+.comp li.nosso .num{color:var(--pos-esc)}
+.plano{border-top:2px solid var(--tinta)}
+.dock{display:none}
+@media (max-width:720px){
+ .dock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(250,250,247,.96);border-top:1px solid var(--linha);transform:translateY(110%);visibility:hidden;transition:transform .2s ease,visibility 0s linear .2s}
+ .dock.on{transform:none;visibility:visible;transition:transform .2s ease}
+ .dock .btn{width:100%}
+ footer{padding-bottom:96px}
+}
+
+/* ===== v7.3 celular arrumado e mais curto (Dec 6) ===== */
+.garantias{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:15px;font-weight:700;color:var(--tinta)}
+.garantias li{display:flex;align-items:center;gap:6px}
+.garantias .ck{margin-top:0;color:var(--ent)}
+.garantias.centro{justify-content:center}
+.final .cta .garantias{justify-content:flex-end}
+@media (max-width:960px){.final .cta .garantias{justify-content:flex-start}}
+@media (max-width:720px){
+ .sec{padding-block:56px}
+ .hero .tela{margin-right:0}
+ .hero .app{border-radius:22px}
+ .hero .grande{font-size:80px}
+ .hero .tag-ex{display:none}
+ .hero .app-top{padding:12px}
+ .ctx span{padding:6px 7px;font-size:13px}
+ .garantias{font-size:14px;gap:8px 14px}
+ .lane{padding:20px}
+ .lane h3{flex-direction:column;align-items:flex-start;gap:6px}
+ .lane .custo{font-size:32px;white-space:normal}
+ .pin{display:none}
+ .calc .res .quando{font-size:40px}
+ .prev{margin-inline:0;border-radius:16px;border-inline:1px solid var(--linha)}
+ .prev .seg,.plano .cab .seg{display:flex;width:100%}
+ .prev .seg button,.plano .cab .seg button{flex:1;padding:0 6px}
+ .tabs{flex-wrap:wrap;overflow:visible;margin-inline:0;padding:0}
+ .chat{padding:16px}
+ .preco h2{order:0}
+ .preco .plano{order:1;margin-top:24px}
+ .preco .comp{order:2;margin-top:40px}
+ .preco .fonte{order:3}
+ .preco .tempo{order:4}
+ .plano .valor{font-size:48px}
+ .final .copy svg{width:72px}
+}
+/* v7.4: pedido de 06/12 00:39 */
+.ctx button{font:inherit;font-size:14px;border:0;background:transparent;cursor:pointer;min-height:40px;padding:6px 10px;border-radius:8px;color:var(--t2-esc)}
+.hero .ctx button.on{background:#26304D;color:var(--papel);font-weight:600}
+.ctx button:focus-visible{outline:2px solid var(--sol);outline-offset:2px}
+.hero .rot.ok{color:var(--pos-esc)}
+.hero .grande.din{font-size:clamp(56px,7vw,96px)}
+.hero .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero .stats>div:last-child{grid-column:auto}
+.lane h3{display:block;font-size:18px}
+.lane .custo{display:block;margin-top:14px}
+.lane .leg{margin-top:4px;font-size:16px;color:var(--t2)}
+.calc .texto,.calc .caixa{grid-column:1/-1}
+.calc .caixa{margin-top:8px}
+.calc form{grid-template-columns:minmax(0,1fr)}
+.calc label{display:flex;flex-direction:column;gap:2px;min-width:0}
+.calc .campo{margin-top:8px;width:100%}
+@media (min-width:961px){.calc form{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
+.mini-t{font-weight:600;margin-bottom:4px}
+.pi.emp{border:2px solid var(--tinta)}
+.dif-sec{background:var(--degrau)}
+.dif-sec .chat{border:2px solid var(--tinta);border-radius:22px;padding:24px;gap:14px}
+.dif-sec .chat .eu,.dif-sec .chat .ele p{font-size:18px}
+.dif-sec .chat .ele svg{width:52px}
+.chat-t{font-weight:700;font-size:15px}
+.feat{grid-template-columns:minmax(0,1fr);padding:14px 0}
+.feat .cart b{font-size:18px}
+.feat .cart span{font-size:15px}
+@media (min-width:961px){.dif-sec .chat{grid-column:1/span 7}.dif-sec .grupos{grid-column:9/span 4}}
+.tabpanel{background:var(--sup);border:2px solid var(--tinta);border-radius:22px;padding:32px}
+.comp-t{margin-top:32px;font-size:17px;font-weight:600;color:#C9CCD6}
+.comp-t+.comp{margin-top:8px}
+@media (max-width:720px){
+ .ctx button{font-size:13px;padding:6px 8px}
+ .hero .grande.din{font-size:52px}
+ .lane .custo{font-size:44px}
+ .tabpanel{padding:20px 18px}
+ .dif-sec .chat{padding:16px}
+ .dif-sec .chat .eu,.dif-sec .chat .ele p{font-size:16px}
+ .dif-sec .chat .ele svg{width:44px}
+ .preco h2{order:0} .preco .comp-t{order:1} .preco .comp{order:2;margin-top:8px} .preco .fonte{order:3} .preco .plano{order:4;margin-top:32px} .preco .tempo{order:5;margin-top:40px}
+}
+@media (max-width:380px){.ctx button{padding:6px 6px;font-size:12.5px}}
+/* v7.6: preço dentro da margem */
+.preco .in>*,.preco .esq>*{min-width:0}
+.comp li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 16px}
+.comp li .num{text-align:right}
+.comp li.tot s{color:var(--neg-esc);font-weight:700;text-decoration:line-through;text-decoration-color:var(--papel);text-decoration-thickness:2px}
+@media (max-width:480px){.comp li{grid-template-columns:minmax(0,1fr) minmax(0,auto)}.comp li .num{white-space:normal;max-width:9.5em}}
+@media (prefers-reduced-motion:reduce){.dock{transition:none!important}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ html{scroll-behavior:auto}
+}
+
+/* ===== v8 alinhado ao app v8.1 (Dec 6): fonte do logo só em títulos, botões e números grandes; IBM Plex Sans no resto; sem marcador antes de texto ===== */
+:root{--sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Bricolage Grotesque','IBM Plex Sans',system-ui,sans-serif}
+body{font-family:var(--sans);font-variant-numeric:tabular-nums}
+.btn{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
+.btn.pri{font-weight:800}
+.pi h3,.tabpanel .exemplo{font-family:var(--sans);font-variation-settings:normal}
+.pi h3{font-size:26px;font-weight:600;letter-spacing:-.015em}
+.tabpanel .exemplo{font-weight:500;letter-spacing:-.01em}
+.garantias{display:block;font-weight:600}
+.garantias.centro{text-align:center}
+.final .cta .garantias{text-align:right}
+@media (max-width:960px){.final .cta .garantias{text-align:left}}
+.lista-s{display:grid;gap:0}
+.lista-s li{padding:10px 0;border-top:1px solid var(--linha);font-size:17px}
+.lista-s li:last-child{border-bottom:1px solid var(--linha)}
+.pi ul.lista-s,.plano ul.lista-s{gap:0}
+.preco .lista-s li{border-color:rgba(248,247,243,.14)}
+.plano .lista-s li{border-color:var(--linha)}
+.tabpanel ul.lista-s{gap:0}
+footer .legal ul{list-style:none;padding-left:0}
+footer .legal li+li{margin-top:8px}
+.chave2{display:block}
+.chave2 b{font-weight:600;color:var(--tinta)}.chave2 b.sai{color:var(--sai)}
+/* topo: a tela inicial do app, clara como no app */
+.hero .app{background:var(--sup);color:var(--tinta);border:1px solid var(--linha);box-shadow:none}
+.hero .app-top{background:#FCFBF9;border-bottom:1px solid var(--linha)}
+.hero .ctx button{color:var(--t2)}
+.hero .ctx button.on{background:var(--degrau);color:var(--tinta)}
+.hero .ctx button:focus-visible{outline-color:var(--proj)}
+.hero .tag-ex{color:var(--t2);border-color:var(--linha)}
+#h-tela .cap{font-size:15px;font-weight:500;color:var(--t2)}
+#h-tela .giant{font-family:var(--serif);font-weight:800;font-variation-settings:'opsz' 96;font-size:clamp(48px,5.4vw,68px);line-height:1;letter-spacing:-.035em;margin-top:4px}
+#h-tela .flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin-top:16px}
+#h-tela .flow p{display:flex;flex-direction:column;gap:2px;font-size:15px;color:var(--t2)}
+#h-tela .flow b{font-size:20px;font-weight:600;color:var(--tinta)}
+#h-tela b.ent{color:var(--ent-t)}#h-tela b.sai{color:var(--sai)}
+#h-tela .fig{position:relative;margin-top:20px;height:144px;color:var(--tinta)}
+#h-tela .fig svg{display:block;width:100%;height:100%}
+#h-tela .fig span{position:absolute;font-size:12px;color:var(--t2);line-height:1}
+#h-tela .fig .zero{left:0;bottom:calc(6/280*100% + 4px)}
+#h-tela .fig .res-m{right:0;transform:translateY(calc(-100% - 4px))}
+#h-tela .eixo-x{color:var(--t2);font-size:13px;margin-top:8px}
+#h-tela .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--linha)}
+#h-tela .stats p{font-size:15px;color:var(--t2)}
+#h-tela .stats b{display:block;margin-top:4px;font-family:var(--serif);font-weight:800;font-variation-settings:'opsz' 96;font-size:28px;line-height:1.1;letter-spacing:-.03em;color:var(--tinta)}
+#h-tela .stats b.ent{color:var(--ent-t)}
+#h-tela .stats small{display:block;margin-top:4px;font-size:14px;line-height:1.4;color:var(--t2)}
+#h-tela .aloc{margin-top:20px;display:grid;gap:10px}
+#h-tela .aloc-t{font-weight:600;font-size:16px}
+#h-tela .bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.5em;align-items:center;gap:12px;font-size:15px}
+#h-tela .bar .t{height:8px;border-radius:4px;background:var(--degrau);overflow:hidden}
+#h-tela .bar i{display:block;height:100%;background:var(--tinta);border-radius:4px}
+#h-tela .bar .v{text-align:right;font-weight:600}
+@media (max-width:720px){
+ #h-tela .giant{font-size:48px}
+ #h-tela .flow b{font-size:18px}
+ #h-tela .fig{height:120px}
+ #h-tela .stats b{font-size:24px}
+ #h-tela .bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.2em;gap:8px;font-size:14px}
+}
+@media (max-width:380px){#h-tela .flow,#h-tela .stats{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Antevê","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Empresa, contas pessoais e investimentos num lugar só, com o dia em que o caixa fica negativo.","offers":[{"@type":"Offer","price":"47.00","priceCurrency":"BRL","name":"Mensal"},{"@type":"Offer","price":"394.80","priceCurrency":"BRL","name":"Anual"}]}</script>
+</head>
+<body>
+<header class="barra" id="barra">
+<nav class="in" aria-label="Principal">
+<a href="#topo" aria-label="Antevê, início"><svg class="logo" viewBox="0 0 1877 512" role="img" aria-label="Antevê"><rect width="512" height="512" rx="132" fill="#111A33"/><path d="M140 296 A116 116 0 0 1 372 296 Z" fill="#FFC83D"/><rect x="96" y="284" width="320" height="42" rx="21" fill="#F8F7F3"/><rect x="166" y="358" width="180" height="34" rx="17" fill="#F8F7F3" fill-opacity=".55"/><g transform="translate(576,421.0) scale(0.43056513526738666,-0.43056513526738666)"><path transform="translate(0,0)" d="M175 -14Q135 -14 99.0 0.0Q63 14 40.0 45.5Q17 77 17 130Q17 179 36.0 209.5Q55 240 87.0 258.5Q119 277 157.0 286.5Q195 296 232 303Q284 313 310.0 319.0Q336 325 345.5 333.0Q355 341 355 355Q355 384 333.5 399.0Q312 414 277 414Q255 414 233.0 406.0Q211 398 197.0 377.5Q183 357 184 319L40 329Q38 392 59.0 433.5Q80 475 116.5 498.5Q153 522 196.5 532.0Q240 542 283 542Q362 542 413.0 512.5Q464 483 488.5 427.5Q513 372 513 293V199Q513 166 513.0 132.5Q513 99 513.0 66.0Q513 33 513 0H373Q373 36 373.0 73.0Q373 110 373 151H367Q363 106 337.5 68.5Q312 31 270.5 8.5Q229 -14 175 -14ZM242 104Q259 104 278.5 110.5Q298 117 315.5 132.0Q333 147 344.0 173.5Q355 200 355 239V263L382 266Q374 253 355.5 245.0Q337 237 314.0 232.5Q291 228 267.5 223.5Q244 219 224.0 211.5Q204 204 191.5 191.5Q179 179 179 157Q179 131 197.5 117.5Q216 104 242 104Z" fill="currentColor"/>
+<path transform="translate(523,0)" d="M36 0V299V528H173V313H181Q187 391 207.0 441.5Q227 492 264.0 517.0Q301 542 358 542Q444 542 487.5 485.0Q531 428 531 315V0H369V294Q369 348 352.5 375.0Q336 402 300 402Q270 402 247.0 381.0Q224 360 211.0 313.0Q198 266 198 187V0Z" fill="currentColor"/>
+<path transform="translate(1065,0)" d="M247 -12Q154 -12 108.5 35.5Q63 83 63 183V402H5V504H8Q70 512 96.0 545.5Q122 579 128 647V649H223V528H344V398H223V198Q223 160 241.5 144.0Q260 128 287 128Q301 128 316.0 132.0Q331 136 344 143V2Q313 -7 289.0 -9.5Q265 -12 247 -12Z" fill="currentColor"/>
+<path transform="translate(1413,0)" d="M287 -14Q212 -14 161.5 7.5Q111 29 80.0 66.5Q49 104 35.5 152.0Q22 200 22 253Q22 310 36.5 362.0Q51 414 81.5 454.5Q112 495 160.5 518.5Q209 542 277 542Q345 542 393.5 518.5Q442 495 471.0 453.0Q500 411 508.5 356.0Q517 301 506 237L123 231V319L382 324L361 273Q367 319 359.5 350.5Q352 382 332.0 398.5Q312 415 277 415Q240 415 218.0 396.0Q196 377 187.0 342.5Q178 308 178 261Q178 180 205.0 143.0Q232 106 288 106Q312 106 328.0 112.0Q344 118 354.0 129.5Q364 141 368.0 157.5Q372 174 371 195L519 187Q522 154 512.5 119.0Q503 84 477.0 54.0Q451 24 404.5 5.0Q358 -14 287 -14Z" fill="currentColor"/>
+<path transform="translate(1930,0)" d="M162 0 3 528H175L266 134H270L365 528H527L368 0Z" fill="currentColor"/>
+<path transform="translate(2440,0)" d="M287 -14Q212 -14 161.5 7.5Q111 29 80.0 66.5Q49 104 35.5 152.0Q22 200 22 253Q22 310 36.5 362.0Q51 414 81.5 454.5Q112 495 160.5 518.5Q209 542 277 542Q345 542 393.5 518.5Q442 495 471.0 453.0Q500 411 508.5 356.0Q517 301 506 237L123 231V319L382 324L361 273Q367 319 359.5 350.5Q352 382 332.0 398.5Q312 415 277 415Q240 415 218.0 396.0Q196 377 187.0 342.5Q178 308 178 261Q178 180 205.0 143.0Q232 106 288 106Q312 106 328.0 112.0Q344 118 354.0 129.5Q364 141 368.0 157.5Q372 174 371 195L519 187Q522 154 512.5 119.0Q503 84 477.0 54.0Q451 24 404.5 5.0Q358 -14 287 -14Z" fill="currentColor"/>
+<path d="M2557,597 L2711,720 L2865,597" fill="none" stroke="#FFC83D" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/></g></svg></a>
+<div class="links"><a href="#como">Como funciona</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a><a class="btn sec peq" id="cta-topo" href="#preco">Testar grátis</a><button type="button" class="menu-b" id="menu-b" aria-expanded="false" aria-controls="menu-m" aria-label="Abrir menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+</nav>
+<div class="menu-m" id="menu-m" hidden><div class="in"><a href="#como">Como funciona</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a></div></div>
+</header>
+
+<main>
+<section class="hero" id="topo">
+<div class="in">
+<div class="copy entra">
+<h1>Veja quando vai faltar dinheiro, antes de faltar.</h1>
+<p class="lead">Empresa, casa e investimentos num lugar só, com o dia exato em que o dinheiro vai faltar.</p>
+<div class="acoes"><a class="btn pri" href="#preco">Testar grátis por 15 dias</a></div>
+<p class="garantias">15 dias grátis, sem cartão. Cancele quando quiser.</p>
+</div>
+<div class="tela entra d2">
+<div class="app" aria-label="Exemplo da tela inicial do Antevê">
+<div class="app-top"><div class="ctx" role="group" aria-label="Ver o exemplo de"><button type="button" class="on" data-h="emp" aria-pressed="true">Empresa</button><button type="button" data-h="pes" aria-pressed="false">Pessoal</button><button type="button" data-h="inv" aria-pressed="false">Investimentos</button></div><span class="tag-ex">Exemplo</span></div>
+<div class="app-body">
+<div id="h-tela" aria-live="polite"></div>
+</div>
+</div>
+<p class="amostra legenda">Exemplo com números fictícios, como na tela inicial do app.</p>
+</div>
+</div>
+</section>
+
+<section class="sec dor" style="padding-top:0">
+<div class="in">
+<div class="texto">
+<h2>Descobrir no dia sai caro.</h2>
+<p>Quem vê o saldo negativo só na hora paga juros e multa. Quem vê antes só muda uma data.</p>
+</div>
+<div class="lado" id="duas">
+<div class="lane sem">
+<h3>Se você descobre no dia</h3>
+<p class="custo num">R$ 355</p>
+<p class="leg">a mais, em juros e multa</p>
+<ul><li><span>Juros do cheque especial</span><b class="num">R$ 258</b></li><li><span>Multa do boleto atrasado</span><b class="num">R$ 97</b></li></ul>
+</div>
+<div class="lane com">
+<h3>Se o Antevê avisa 15 dias antes</h3>
+<p class="custo num">R$ 0</p>
+<p class="leg">a mais. Você só muda a data do pró-labore.</p>
+</div>
+<p class="amostra">Exemplo: falta de R$ 3.230 por um mês, cheque especial a 8% ao mês e boleto com 2% de multa.</p>
+</div>
+</div>
+</section>
+
+<section class="pin" id="pin" aria-label="Como o Antevê acha o dia do vermelho">
+<div class="pin-in">
+<div class="in">
+<div class="pin-txt">
+<div class="pp on" data-s="0"><h2>O dia em que o dinheiro acaba tem data.</h2><p>A linha é o saldo previsto da empresa, dia a dia, com tudo o que entra e tudo o que sai.</p></div>
+<div class="pp" data-s="1"><h2>O Antevê avisa hoje.</h2><p id="p-s1">Com 15 dias de antecedência, enquanto ainda dá tempo de agir.</p></div>
+<div class="pp" data-s="2"><h2>E mostra o que fazer.</h2><p>Mudar uma data já resolve. Sem cheque especial e sem juros.</p></div>
+</div>
+<div class="pin-graf">
+<div class="leitura" id="leitura" aria-hidden="true"><b id="lt-v">R$ 0</b><span id="lt-d">hoje</span></div>
+<div class="graf-l" id="p-graf" aria-hidden="true"></div>
+<div class="avisos">
+<div class="aviso mal" id="av-mal"><span data-ve></span><div><b id="av-mal-t">Dia do vermelho</b><p id="av-mal-p"></p></div></div>
+<div class="aviso bem" id="av-bem"><span data-ve></span><div><b>Plano de resgate</b><p id="av-bem-p"></p></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec pilares">
+<div class="in">
+<h2>Empresa, casa e investimentos no mesmo lugar.</h2>
+<p class="intro">Cada um no seu lugar, e os três juntos num toque.</p>
+<div class="pil">
+<article class="pi emp">
+<h3>Empresa</h3>
+<p class="res">A fatura do cartão da empresa vence dia 21 e o repasse só cai dia 26? O Antevê avisa hoje.</p>
+<div class="mini" aria-label="Exemplo: o que cai de uma venda de R$ 1.000 em cada canal"><p class="mini-t">Venda de R$ 1.000. Quanto cai e quando:</p><div class="lin"><span>Pix</span><b class="pos">+R$ 995 hoje</b></div><div class="lin"><span>Débito</span><b class="pos">+R$ 991 hoje</b></div><div class="lin"><span>Crédito em 3x</span><b class="pos">+R$ 939 hoje</b></div><div class="lin"><span>Mercado Livre</span><b class="pos">+R$ 830 em 8 dias</b></div></div>
+<ul class="lista-s">
+<li>Cada venda vira o valor que cai, com data</li>
+<li>Dia do vermelho e plano de resgate</li>
+</ul>
+</article>
+<article class="pi pes">
+<h3>Pessoal</h3>
+<p class="res">Sabe quanto pode gastar no mês sem mexer no dinheiro da empresa.</p>
+<div class="mini" aria-label="Exemplo: pró-labore da empresa para a casa"><div class="fluxo"><span class="bx">Empresa</span><svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12H90" stroke="#111A33" stroke-width="2"/><path d="M84 6l8 6-8 6" fill="none" stroke="#111A33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bx">Casa</span></div><p style="margin-top:12px">Pró-labore de <b>R$ 6.000</b> por mês. Depois das contas da casa, <b class="pos">sobram R$ 1.055</b>.</p></div>
+<ul class="lista-s">
+<li>Pró-labore sem tirar o que a empresa precisa</li>
+<li>Contas da casa e fatura do cartão</li>
+</ul>
+</article>
+<article class="pi inv">
+<div>
+<h3>Investimentos</h3>
+<p class="res">Você vê o dinheiro guardado e o do dia a dia no mesmo número.</p>
+<ul class="lista-s">
+<li>Reserva de emergência e quanto falta</li>
+<li>Quanto guardar por mês para chegar lá</li>
+</ul>
+</div>
+<div class="mini" aria-label="Exemplo: reserva de emergência"><div class="lin"><span>Reserva de emergência</span><b>R$ 6.420 de R$ 29.700</b></div><div class="tr"><i style="width:21.6%"></i></div><div class="lin"><span>Guardando por mês, completa em um ano</span><b class="pos">R$ 1.940</b></div></div>
+</article>
+</div>
+<p class="juntos"><span class="chip">Tudo junto</span>Seu dinheiro todo num número só.</p>
+</div>
+</section>
+<section class="sec canais" style="padding-top:0">
+<div class="in">
+<div class="texto">
+<h2>Vender não é ter dinheiro na conta.</h2>
+<p>Cada canal tira uma taxa e paga num dia diferente.</p>
+<p class="soma">R$ 4.000 em vendas viram <b class="num" id="soma"></b> na conta, em datas diferentes.</p>
+</div>
+<div class="lista">
+<p style="font-weight:500">Uma venda de R$ 1.000 em cada canal</p>
+<p class="chave2">Na barra, <b>o que chega na sua conta</b> e, riscado, <b class="sai">a taxa do canal</b>.</p>
+<div id="canais"></div>
+<p class="amostra">Taxas públicas de dezembro de 2026 (Mercado Pago Point e Mercado Livre premium). No Antevê você usa as suas.</p>
+</div>
+</div>
+</section>
+<section class="sec dif-sec">
+<div class="in">
+<h2>O que planilha e app de banco não fazem por você.</h2>
+<div class="dif">
+<div class="chat" aria-label="Exemplo de conversa com o Vê, o assistente do Antevê">
+<p class="chat-t"><span>Pergunte ao Vê</span></p>
+<p class="eu">E se eu pagar meu pró-labore no dia <span id="c15">15</span>?</p>
+<div class="ele"><span data-ve></span><p>A empresa fica no vermelho nesse dia e chega a <span class="num r">−R$ 3.230</span>. Pagando no dia <span id="c24">24</span>, depois do repasse do cartão, ela fica no azul.</p></div>
+<p class="eu">E dá para comprar R$ 1.000 de estoque hoje?</p>
+<div class="ele"><span data-ve></span><p>Dá. Com o pró-labore no dia <span id="c24b">24</span>, no dia mais apertado do mês ainda sobram <span class="num ok">R$ 330</span>.</p></div>
+<p class="amostra">Exemplo fictício. O Vê responde a partir dos seus lançamentos.</p>
+</div>
+<div class="grupos">
+<div class="grupo"><h3>Prever</h3>
+<div class="feat"><div class="cart"><b>Dia do vermelho</b><span>Faltam <span class="r">15 dias</span></span></div></div>
+<div class="feat"><div class="cart"><b>Plano de resgate</b><span>3 jeitos de fechar o buraco</span></div></div>
+</div>
+<div class="grupo"><h3>Decidir</h3>
+<div class="feat"><div class="cart"><b>Posso gastar?</b><span>R$ 1.000 de estoque: <span class="v">cabe</span></span></div></div>
+<div class="feat"><div class="cart"><b>Salário seguro</b><span>Pró-labore: dia 24</span></div></div>
+</div>
+<div class="grupo"><h3>Acompanhar</h3>
+<div class="feat"><div class="cart"><b>Caixa real por canal</b><span>R$ 1.000 vendidos, R$ 830 recebidos</span></div></div>
+<div class="feat"><div class="cart"><b>DAS e teto do MEI</b><span>Faltam R$ 21 mil para o teto</span></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="sec calc" id="calc">
+<div class="in">
+<div class="texto">
+<h2>Em que dia o seu caixa fica no vermelho?</h2>
+<p class="lead">Faça a conta agora, sem cadastro.</p>
+</div>
+<div class="caixa">
+<form id="calc-f" onsubmit="return false">
+<label for="c-saldo">Quanto tem hoje<small>Conta mais caixa</small><span class="campo"><span>R$</span><input id="c-saldo" inputmode="numeric" autocomplete="off" value="12.881"></span></label>
+<label for="c-entra">Quanto entra por mês<small>Já sem as taxas</small><span class="campo"><span>R$</span><input id="c-entra" inputmode="numeric" autocomplete="off" value="41.738"></span></label>
+<label for="c-sai">Quanto sai por mês<small>Contas, salários e retiradas</small><span class="campo"><span>R$</span><input id="c-sai" inputmode="numeric" autocomplete="off" value="28.379"></span></label>
+</form>
+<div class="res" aria-live="polite">
+<p class="rot" id="c-rot">O saldo fica negativo em</p>
+<p class="quando" id="c-dia"></p>
+<p class="det" id="c-det"></p>
+</div>
+<p class="amostra">Conta pela média do mês. No Antevê ela é feita dia a dia.</p>
+</div>
+</div>
+</section>
+
+<section class="sec como" id="como">
+<div class="in">
+<div class="topo-c">
+<h2>Como funciona</h2>
+<ul class="passos">
+<li><b>Lance vendas e contas</b> em poucos toques. Sem senha de banco.</li>
+<li><b>O Antevê calcula</b> quanto cai e quando, já sem as taxas.</li>
+<li><b>Veja o dia do vermelho</b> com antecedência e o que fazer.</li>
+</ul>
+</div>
+
+<div class="prev" id="exemplo" aria-label="Exemplo da previsão do caixa">
+<div class="topo-p">
+<div class="seg" role="group" aria-label="Ver as contas de"><button type="button" data-m="emp" aria-pressed="true">Empresa</button><button type="button" data-m="pes" aria-pressed="false">Pessoal</button><button type="button" data-m="tudo" aria-pressed="false">Tudo junto</button></div>
+<p class="modo-txt" id="modo-txt"></p>
+</div>
+<div class="corpo">
+<div>
+<div class="vermelho" id="vermelho" aria-live="polite"></div>
+<div class="dupla" id="dupla"></div>
+</div>
+<div class="graf">
+<div class="cab"><span>Saldo previsto em cada dia</span><span class="chave"><span><i style="background:#BFCBEF"></i>sobra</span><span><i style="background:var(--sai)"></i>falta</span><span><i style="background:rgba(17,26,51,.5);height:2px"></i>zero</span></span></div>
+<div class="area-g"><div class="eixo" id="eixo" aria-hidden="true"></div><div class="dias" id="dias" role="group" aria-label="Saldo previsto por dia. Toque num dia para ver o que entra e o que sai."></div></div>
+<div class="dia-det"><div><p class="rot" id="dia-tit"></p><ul class="mov" id="mov"></ul></div><div><div class="dica"><span data-ve></span><p id="dica"></p></div></div></div>
+</div>
+</div>
+</div>
+<p class="amostra" style="margin-top:12px">Números fictícios. Toque num dia para ver o que entra e o que sai.</p>
+</div>
+</section>
+
+
+
+
+<section class="sec quem" id="para-quem">
+<div class="in">
+<h2>Feito para quem vende, de qualquer jeito.</h2>
+<div class="tabs" role="tablist" aria-label="Tipo de negócio" id="tabs"></div>
+<div class="tabpanel" role="tabpanel" id="tabpanel" aria-labelledby=""></div>
+</div>
+</section>
+
+<section class="sec preco" id="preco">
+<div class="in">
+<div class="esq">
+<h2>Tudo junto, por menos que um sistema só.</h2>
+<h3 class="comp-t">Separados, você pagaria</h3>
+<ul class="comp">
+<li><span>Sistema financeiro da empresa</span><span class="num">a partir de R$ 60/mês</span></li>
+<li><span>App de finanças pessoais</span><span class="num">a partir de R$ 24,90/mês</span></li>
+<li><span>App de investimentos</span><span class="num">a partir de R$ 19,90/mês</span></li>
+<li class="tot"><span>Os três sairiam por, no mínimo</span><span class="num"><s>R$ 104,80/mês</s></span></li>
+<li class="nosso"><span>Antevê: os três juntos</span><span class="num">R$ 47/mês</span></li>
+</ul>
+<p class="fonte">Plano mais barato de cada tipo de ferramenta, pelos preços públicos dos sites em dezembro de 2026.</p>
+<div class="tempo">
+<h3>Como funcionam os 15 dias</h3>
+<ol>
+<li><b>Hoje</b><span>Crie a conta e use tudo, sem cartão.</span></li>
+<li><b>Dia 12</b><span>O app avisa que faltam 3 dias.</span></li>
+<li><b>Dia 15</b><span>Escolha o plano. Sem pagar, nada é cobrado e seus dados ficam guardados.</span></li>
+<li><b>Depois</b><span>Mensal a cada 30 dias. No anual, aviso 5 dias antes de renovar.</span></li>
+</ol>
+</div>
+</div>
+<div class="plano">
+<div class="cab"><h3>Plano completo</h3>
+<div class="seg" role="group" aria-label="Forma de pagamento" id="seg-plano"><button type="button" data-p="mes" aria-pressed="false">Mensal</button><button type="button" data-p="ano" aria-pressed="true">Anual −30%</button></div></div>
+<p class="valor num" id="valor">R$ 32,90<small>/mês</small></p>
+<p class="cobra" id="cobra">R$ 394,80 por ano, à vista. No mensal seriam R$ 564.</p>
+<p class="econ" id="econ"><b>Você economiza R$ 169,20 por ano.</b></p>
+<details class="inclui" id="inclui" open><summary>Ver o que inclui</summary>
+<ul class="lista-s">
+<li>Empresa, pessoal e investimentos</li>
+<li>Previsão de 90 dias, dia do vermelho e plano de resgate</li>
+<li>Posso gastar e salário seguro</li>
+<li>O Vê, assistente para perguntar sobre o seu caixa</li>
+<li>Preço travado enquanto a assinatura estiver ativa</li>
+</ul>
+</details>
+<a class="btn pri" href="app/" id="assinar">Testar grátis por 15 dias</a>
+<p class="garantias centro">15 dias grátis, sem cartão. Cancele quando quiser.</p>
+<p class="toast" id="toast" aria-live="polite"></p>
+<p class="cond" id="cond"></p>
+</div>
+</div>
+</section>
+
+<section class="sec faq" id="duvidas">
+<div class="in">
+<div class="esq">
+<h2>Dúvidas</h2>
+<p>Outra pergunta? Escreva para <a href="mailto:suporte.anteve@gmail.com">suporte.anteve@gmail.com</a>.</p>
+</div>
+<div class="lista-q">
+<details><summary>Tem teste grátis?</summary><p>Tem. 15 dias com tudo liberado, sem cartão. Pedimos só nome, e-mail e telefone. Se não gostar, nada é cobrado.</p></details>
+<details><summary>Quanto custa depois?</summary><p>R$ 47 por mês, ou R$ 394,80 por ano (sai por R$ 32,90 por mês). No cartão ou Pix.</p></details>
+<details><summary>Como eu cancelo?</summary><p>Pelo link do e-mail de compra ou por suporte.anteve@gmail.com, quando quiser. Sem multa e a próxima cobrança não acontece.</p></details>
+<details><summary>E se eu me arrepender depois de pagar?</summary><p>Você tem 7 dias para desistir e recebe todo o valor de volta, como manda o Código de Defesa do Consumidor.</p></details>
+<details><summary>Preciso ligar minha conta do banco?</summary><p>Não. Você lança as vendas e as contas, e o Antevê calcula o resto. Nada de senha de banco.</p></details>
+<details><summary>Meus dados ficam seguros?</summary><p>Ficam com você. Não vendemos seus dados, a conexão é segura e você pode exportar ou apagar tudo quando quiser.</p></details>
+<details><summary>Conecta com Mercado Livre, Shopee ou maquininha?</summary><p>Ainda não direto. Você informa a taxa e o prazo de cada canal uma vez, e o Antevê faz as contas.</p></details>
+</div>
+</div>
+</section>
+
+
+<section class="sec final" style="padding-top:0">
+<div class="in">
+<div class="copy"><span data-ve></span><div><h2>Antevê. Você vê antes.</h2><p>Você sabe antes, e dá tempo de agir.</p></div></div>
+<div class="cta"><a class="btn pri" href="#preco">Testar grátis por 15 dias</a><p class="garantias">15 dias grátis, sem cartão. Cancele quando quiser.</p></div>
+</div>
+</section>
+</main>
+
+<div class="dock" id="dock"><a class="btn pri" href="#preco">Testar grátis por 15 dias</a></div>
+<footer>
+<div class="in">
+<p>O Antevê é oferecido por [nome, CPF ou CNPJ e endereço do responsável]. Suporte: <a href="mailto:suporte.anteve@gmail.com">suporte.anteve@gmail.com</a>.</p>
+<p>O Antevê é uma ferramenta de organização financeira. Não é consultoria financeira, contábil ou de investimentos, e não recomenda investimentos. Seus dados são usados só para mostrar as suas contas e não são vendidos a ninguém.</p>
+<details id="termos"><summary>Termos de uso</summary><div class="legal">
+<p><b>O que é o Antevê.</b> Uma ferramenta online de organização e previsão financeira para empresários. Ela mostra o que você lança e previsões calculadas a partir disso. Não é consultoria financeira, contábil, jurídica ou de investimentos, não recomenda investimentos nem a compra ou venda de ativos, e as decisões são suas.</p>
+<p><b>Quem oferece.</b> [nome, CPF ou CNPJ e endereço do responsável], e-mail suporte.anteve@gmail.com.</p>
+<p><b>Quem pode usar.</b> Pessoas com 18 anos ou mais. Para criar a conta, você informa dados de cadastro verdadeiros, como nome, e-mail e telefone, e cuida do acesso à sua conta.</p>
+<p><b>Teste grátis.</b> Toda conta nova tem 15 dias grátis, com tudo liberado e sem cartão de crédito. No fim do teste, o uso depende de uma assinatura. Como não pedimos cartão, nada é cobrado sozinho: você só paga se escolher assinar.</p>
+<p><b>Assinatura.</b> R$ 47 por mês ou R$ 394,80 por ano, no cartão ou Pix, pela plataforma de pagamento indicada na compra. A assinatura renova sozinha no fim de cada período até você cancelar. Você cancela quando quiser pelo link do e-mail de compra ou pelo e-mail de suporte, e a cobrança seguinte não acontece.</p>
+<p><b>Arrependimento.</b> Pelo art. 49 do Código de Defesa do Consumidor, você pode desistir em até 7 dias depois do pagamento e recebe todo o valor de volta. Para isso, use o mesmo link do e-mail de compra ou escreva para o suporte.</p>
+<p><b>Atendimento.</b> Respondemos pelo e-mail de suporte em até 5 dias úteis, inclusive pedidos de cancelamento e de arrependimento, e confirmamos o recebimento de cada pedido.</p>
+<p><b>Preço.</b> Enquanto a sua assinatura estiver ativa, o valor não muda. Mudanças de preço valem só para novas assinaturas.</p>
+<p><b>Funcionamento.</b> Fazemos o possível para o Antevê funcionar sempre, mas pode haver paradas para manutenção ou falhas. As previsões dependem dos dados que você lança e não garantem resultados.</p>
+<p><b>Assistente com inteligência artificial.</b> O Vê, assistente do app, usa inteligência artificial para responder a partir dos seus lançamentos. As respostas podem ter erros e não são consultoria. Confira antes de decidir.</p>
+<p><b>Uso proibido.</b> Não use o Antevê para fins ilegais, para tentar acessar contas de outras pessoas ou para atrapalhar o serviço.</p>
+<p><b>Encerramento.</b> Você pode excluir a sua conta quando quiser. Podemos encerrar contas que violem estes termos.</p>
+<p><b>Mudanças nos termos.</b> Avisaremos por e-mail com antecedência sobre mudanças importantes.</p>
+<p><b>Contato e foro.</b> Pelo e-mail suporte.anteve@gmail.com. Fica eleito o foro do domicílio do consumidor.</p></div></details>
+<details id="privacidade"><summary>Política de privacidade</summary><div class="legal">
+<p><b>Quem cuida dos seus dados.</b> Controlador: [nome, CPF ou CNPJ e endereço do responsável]. Contato e encarregado de dados: suporte.anteve@gmail.com.</p>
+<p><b>Que dados coletamos.</b></p>
+<ul>
+<li>Dados de cadastro, como nome, e-mail e telefone, para criar e proteger a sua conta e falar com você.</li>
+<li>Os dados financeiros que você lança: vendas, contas, canais, saldos e metas.</li>
+<li>Dados da assinatura enviados pela plataforma de pagamento (nome, e-mail, plano e situação do pagamento). Não recebemos o número do seu cartão.</li>
+<li>Dados técnicos de acesso, como data, hora e navegador, para segurança.</li>
+</ul>
+<p><b>Para que usamos.</b> Para mostrar as suas contas e previsões, liberar o acesso de acordo com a assinatura, dar suporte e mandar avisos sobre a sua conta. A base legal é a execução do contrato com você e, para os registros de acesso, o cumprimento da lei.</p>
+<p><b>Com quem compartilhamos.</b> Não vendemos os seus dados. Só usamos fornecedores necessários para o serviço funcionar: hospedagem, a plataforma de pagamento, o serviço de envio de e-mails e, quando você faz uma pergunta ao Vê, o assistente do app, um serviço de inteligência artificial que recebe os números da pergunta só para gerar a resposta. Esta página também carrega as fontes do Google Fonts, que recebe o endereço de internet de quem a visita.</p>
+<p><b>Seus direitos (LGPD, art. 18).</b> Você pode pedir para ver, corrigir, exportar ou apagar os seus dados, e saber com quem eles foram compartilhados, pelo e-mail de suporte.</p>
+<p><b>Por quanto tempo guardamos.</b> Enquanto a conta existir. Depois de um pedido de exclusão, apagamos em até 30 dias, menos o que a lei mandar guardar.</p>
+<p><b>Segurança.</b> Usamos conexão segura e acesso restrito aos dados.</p>
+<p><b>Menores de idade.</b> O Antevê é para maiores de 18 anos e não coleta dados de crianças e adolescentes de propósito.</p>
+<p><b>Cookies.</b> Usamos só o necessário para o serviço funcionar. Veja a política de cookies abaixo.</p>
+<p><b>Mudanças.</b> Avisaremos por e-mail sobre mudanças importantes nesta política.</p></div></details>
+<details id="cookies"><summary>Política de cookies</summary><div class="legal">
+<p><b>O que são.</b> Cookies e armazenamento local são pequenos arquivos que o site guarda no seu navegador.</p>
+<p><b>O que usamos.</b> Só os necessários: no app, para manter você conectado e guardar as suas preferências. Esta página de vendas não grava cookies próprios.</p>
+<p><b>Terceiros.</b> As fontes desta página vêm do Google Fonts, que recebe o endereço de internet de quem visita. A plataforma de pagamento pode usar cookies próprios na página de compra.</p>
+<p><b>O que não usamos.</b> Cookies de anúncio ou de rastreamento. Se um dia usarmos métricas de uso, vamos pedir a sua permissão antes e atualizar esta política.</p>
+<p><b>Como controlar.</b> Você pode apagar ou bloquear cookies nas configurações do navegador. Sem os necessários, o app não consegue manter você conectado.</p></div></details>
+</div>
+</footer>
+
+<script>
+{
+const VE='<svg viewBox="0 0 120 96" aria-hidden="true"><path d="M14 78 A46 46 0 0 1 106 78 Z" fill="#FFC83D" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/><ellipse cx="50" cy="56" rx="7.5" ry="9.5" fill="#1A1A1A"/><ellipse cx="74" cy="56" rx="7.5" ry="9.5" fill="#1A1A1A"/><circle cx="53" cy="52" r="2.6" fill="#FAFAF7"/><circle cx="77" cy="52" r="2.6" fill="#FAFAF7"/><rect x="4" y="76" width="112" height="12" rx="6" fill="#1A1A1A"/></svg>';
+document.querySelectorAll('[data-ve]').forEach(e=>{e.outerHTML=VE});
+const $=id=>document.getElementById(id);
+const brl=v=>(v<0?'−':'')+'R$ '+Math.abs(Math.round(v)).toLocaleString('pt-BR');
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const M={
+ emp:{s:9800,util:420,f:{4:[[-6500,'Fornecedor']],7:[[2900,'Repasse do cartão']],9:[[-3200,'Aluguel da loja']],12:[[4100,'Repasse do marketplace']],14:[[-7800,'Folha de pagamento']],15:[[-5000,'Seu pró-labore']],19:[[-1650,'DAS do Simples']],21:[[-2600,'Fatura do cartão da empresa']],24:[[3300,'Repasse do cartão']],26:[[4100,'Repasse do marketplace']]}},
+ pes:{s:4600,dia:-90,f:{5:[[-450,'Escola de inglês']],9:[[-2400,'Aluguel']],15:[[5000,'Seu pró-labore']],17:[[-2100,'Fatura do cartão']],22:[[-600,'Mercado do mês']]}}
+};
+M.res={s:M.emp.s,util:M.emp.util,f:Object.assign({},M.emp.f,{15:undefined,24:M.emp.f[24].concat([[-5000,'Seu pró-labore']])})};
+const fluxo=(m,i)=>{const it=(M[m].f[i]||[]).map(x=>x.slice());if(M[m].util&&i%7<5)it.push([M[m].util,'Vendas no Pix']);if(M[m].dia)it.push([M[m].dia,'Gastos do dia a dia']);return it};
+const hoje=new Date();hoje.setHours(12,0,0,0);
+const dt=i=>{const d=new Date(hoje);d.setDate(d.getDate()+i);return d};
+const WD=['dom','seg','ter','qua','qui','sex','sáb'];
+const fmt=i=>WD[dt(i).getDay()]+', '+dt(i).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+const curto=i=>dt(i).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+function serie(m){
+ if(m==='tudo'){const a=serie('emp'),b=serie('pes');return a.map((d,i)=>({s:d.s+b[i].s,it:d.it.concat(b[i].it).filter(x=>x[1]!=='Seu pró-labore')}))}
+ let s=M[m].s;return Array.from({length:30},(_,i)=>{const it=fluxo(m,i);s+=it.reduce((t,x)=>t+x[0],0);return{s,it}});
+}
+const E=serie('emp'),R=serie('res');
+const vE=E.findIndex(x=>x.s<0),lowE=E.reduce((a,x,i)=>x.s<E[a].s?i:a,0),minR=Math.min(...R.map(x=>x.s));
+
+/* gráfico de linha em SVG: saldo previsto, tracejado (futuro), área negativa em vermelho */
+function linha(id,series,o){
+ const W=600,H=200,pt=10,pb=10,all=series.flatMap(s=>s.d),mx=Math.max(0,...all),mn=Math.min(0,...all),n=series[0].d.length;
+ const x=i=>i/(n-1)*W,y=v=>pt+(mx-v)/(mx-mn)*(H-pt-pb),y0=y(0);
+ const path=d=>d.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');
+ let g='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><defs><clipPath id="'+id+'-neg"><rect x="0" y="'+y0+'" width="'+W+'" height="'+(H-y0)+'"/></clipPath>'+
+  (o.revela?'<clipPath id="'+id+'-rv"><rect id="'+id+'-rvr" x="0" y="-20" width="'+W+'" height="'+(H+40)+'" transform="scale('+(o.ini??1)+',1)"/></clipPath>':'')+'</defs>';
+ g+='<line x1="0" x2="'+W+'" y1="'+y0+'" y2="'+y0+'" stroke="#111A33" stroke-opacity=".35" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+ series.forEach((s,k)=>{
+  const cp=s.revela?' clip-path="url(#'+id+'-rv)"':'';
+  g+='<g id="'+id+'-s'+k+'"'+(s.cls?' class="'+s.cls+'"':'')+cp+'>';
+  if(s.neg)g+='<path d="'+path(s.d)+'L'+W+' '+y0+'L0 '+y0+'Z" fill="#C8402F" fill-opacity=".14" clip-path="url(#'+id+'-neg)"/>';
+  g+='<path d="'+path(s.d)+'" fill="none" stroke="'+s.cor+'" stroke-width="'+(s.w||2)+'"'+(s.tr?' stroke-dasharray="6 5"':'')+' stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></g>';
+ });
+ (o.marcas||[]).forEach(m=>{g+='<line x1="'+x(m.i)+'" x2="'+x(m.i)+'" y1="'+(pt+14)+'" y2="'+H+'" stroke="'+m.cor+'" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>'});
+ g+='</svg>';
+ g+=(o.marcas||[]).map(m=>'<span class="marca" style="left:'+(m.i/(n-1)*100)+'%;color:'+m.cor+'">'+m.t+'</span>').join('');
+ $(id).innerHTML=g;
+ return {x,y,n,W};
+}
+
+/* topo: tela do app */
+const P=serie('pes'),lowP=P.reduce((a,x,i)=>x.s<P[a].s?i:a,0),INV=Array.from({length:30},(_,i)=>18000+i*250);
+const AP={"emp":{"a":"M10.0,210.1H18.7V226.6H27.3V223.6H36.0V218.6H44.7V221.5H53.3V217.7H62.0V212.0H70.7V206.6H79.3V192.3H88.0V199.7H96.7V193.3H105.3V189.0H114.0V193.0H122.7V188.1H131.3V195.8H140.0V182.2H148.7V185.1H157.3V179.7H166.0V175.8H174.7V170.9H183.3V166.4H192.0V161.5H200.7V178.2H209.3V174.4H218.0V169.1H226.7V164.3H235.3V161.8H244.0V155.4H252.7V150.4H261.3V135.0H270.0V143.9H278.7V112.2H287.3V142.2H296.0V142.2H304.7V142.2H313.3V150.3H322.0V141.1H330.7V142.5H339.3V110.8H348.0V110.8H356.7V120.8H365.3V120.8H374.0V120.8H382.7V119.6H391.3V119.6H400.0V101.5H408.7V101.5H417.3V131.4H426.0V131.4H434.7V131.4H443.3V122.2H452.0V122.2H460.7V90.6H469.3V120.3H478.0V120.3H486.7V120.3H495.3V120.3H504.0V111.1H512.7V111.1H521.3V79.4H530.0V79.4H538.7V91.3H547.3V91.3H556.0V121.3H564.7V112.1H573.3V112.1H582.0V88.5H590.7V88.5H599.3V89.9H608.0V89.9H616.7V89.9H625.3V90.7H634.0V90.7H642.7V59.0H651.3V67.0H660.0V67.0H668.7V78.2H677.3V78.2H686.0V98.9H694.7V98.9H703.3V67.3H712.0V67.3H720.7V67.3H729.3V67.3H738.0V97.0H746.7V87.8H755.3V87.8H764.0V56.1H772.7V56.1H781.3V68.0H790.0V68.0V274.0H10.0Z","l":"M10.0,210.1H18.7V226.6H27.3V223.6H36.0V218.6H44.7V221.5H53.3V217.7H62.0V212.0H70.7V206.6H79.3V192.3H88.0V199.7H96.7V193.3H105.3V189.0H114.0V193.0H122.7V188.1H131.3V195.8H140.0V182.2H148.7V185.1H157.3V179.7H166.0V175.8H174.7V170.9H183.3V166.4H192.0V161.5H200.7V178.2H209.3V174.4H218.0V169.1H226.7V164.3H235.3V161.8H244.0V155.4H252.7V150.4H261.3V135.0H270.0V143.9H278.7V112.2H287.3V142.2H296.0V142.2H304.7V142.2H313.3V150.3H322.0V141.1H330.7V142.5H339.3V110.8H348.0V110.8H356.7V120.8H365.3V120.8H374.0V120.8H382.7V119.6H391.3V119.6H400.0V101.5H408.7V101.5H417.3V131.4H426.0V131.4H434.7V131.4H443.3V122.2H452.0V122.2H460.7V90.6H469.3V120.3H478.0V120.3H486.7V120.3H495.3V120.3H504.0V111.1H512.7V111.1H521.3V79.4H530.0V79.4H538.7V91.3H547.3V91.3H556.0V121.3H564.7V112.1H573.3V112.1H582.0V88.5H590.7V88.5H599.3V89.9H608.0V89.9H616.7V89.9H625.3V90.7H634.0V90.7H642.7V59.0H651.3V67.0H660.0V67.0H668.7V78.2H677.3V78.2H686.0V98.9H694.7V98.9H703.3V67.3H712.0V67.3H720.7V67.3H729.3V67.3H738.0V97.0H746.7V87.8H755.3V87.8H764.0V56.1H772.7V56.1H781.3V68.0H790.0V68.0","r":261.6,"n":90,"d":[0,30,60,90]},"pes":{"a":"M10.0,121.5H36.0V121.5H62.0V169.4H88.0V169.4H114.0V181.6H140.0V181.6H166.0V181.6H192.0V181.6H218.0V181.6H244.0V195.6H270.0V195.6H296.0V195.6H322.0V195.6H348.0V195.6H374.0V222.3H400.0V222.3H426.0V222.3H452.0V222.3H478.0V230.4H504.0V230.4H530.0V230.4H556.0V230.4H582.0V56.1H608.0V56.1H634.0V56.1H660.0V56.1H686.0V56.1H712.0V56.1H738.0V58.9H764.0V58.9H790.0V58.9V274.0H10.0Z","l":"M10.0,121.5H36.0V121.5H62.0V169.4H88.0V169.4H114.0V181.6H140.0V181.6H166.0V181.6H192.0V181.6H218.0V181.6H244.0V195.6H270.0V195.6H296.0V195.6H322.0V195.6H348.0V195.6H374.0V222.3H400.0V222.3H426.0V222.3H452.0V222.3H478.0V230.4H504.0V230.4H530.0V230.4H556.0V230.4H582.0V56.1H608.0V56.1H634.0V56.1H660.0V56.1H686.0V56.1H712.0V56.1H738.0V58.9H764.0V58.9H790.0V58.9","r":null,"n":30,"d":[0,10,20,30]}};
+function grafApp(k){const p=AP[k];
+ return '<div class="fig" aria-hidden="true"><svg viewBox="0 0 800 280" preserveAspectRatio="none"><path d="'+p.a+'" fill="#2F5BD3" opacity=".07"/>'+
+  '<path d="'+p.l+'" fill="none" stroke="#2F5BD3" stroke-width="2.2" stroke-dasharray="7 5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'+
+  (p.r?'<line x1="10" x2="790" y1="'+p.r+'" y2="'+p.r+'" stroke="currentColor" stroke-dasharray="3 5" opacity=".35" vector-effect="non-scaling-stroke"/>':'')+
+  '<line x1="10" x2="790" y1="274" y2="274" stroke="currentColor" opacity=".7" vector-effect="non-scaling-stroke"/></svg>'+
+  (p.r?'<span class="res-m" style="top:'+(p.r/280*100).toFixed(1)+'%">reserva mínima</span>':'')+'<span class="zero">R$ 0</span></div>'+
+  '<div class="eixo-x" aria-hidden="true">'+p.d.map(d=>'<span>'+(d?curto(d):'hoje')+'</span>').join('')+'</div>'}
+const fl=(a,b)=>'<div class="flow">'+[a,b].map(x=>'<p><span>'+x[0]+'</span><b'+(x[2]?' class="'+x[2]+'"':'')+'>'+x[1]+'</b></p>').join('')+'</div>';
+const st=(a,b)=>'<div class="stats">'+[a,b].map(x=>'<div><p>'+x[0]+'</p><b'+(x[3]?' class="'+x[3]+'"':'')+'>'+x[1]+'</b><small>'+x[2]+'</small></div>').join('')+'</div>';
+const aloc=[['Reserva de emergência',100,'39,8%'],['Tesouro Direto',67.1,'26,7%'],['Ações',43.3,'17,2%'],['Fundos imobiliários',41.1,'16,3%']];
+const HV={
+ emp:()=>'<p class="cap">Saldo da empresa hoje</p><p class="giant">R$ 12.881</p>'+
+  fl(['Vai entrar nos próximos 30 dias','+R$ 41.738','ent'],['Vai sair nos próximos 30 dias','−R$ 28.379','sai'])+grafApp('emp')+
+  st(['Menor saldo previsto em 90 dias','R$ 9.555','No dia '+curto(1)+'. Nenhum dia no vermelho.'],['Pode retirar hoje sem apertar o caixa','R$ 7.050','Mantém pelo menos R$ 2.500 em conta nos próximos 60 dias.','ent']),
+ pes:()=>'<p class="cap">Saldo pessoal hoje</p><p class="giant">R$ 6.350</p>'+
+  fl(['Entrou no mês','+R$ 6.000','ent'],['Gastos do mês','−R$ 4.945','sai'])+grafApp('pes')+
+  st(['Menor saldo previsto em 30 dias','R$ 1.500','No dia '+curto(18)+'.'],['Sobra do mês','R$ 1.055','Pró-labore de R$ 6.000 menos R$ 4.945 de gastos.','ent']),
+ inv:()=>'<p class="cap">Patrimônio investido</p><p class="giant">R$ 16.150</p>'+
+  fl(['Você aplicou','R$ 15.500'],['Rendeu até agora','+R$ 650 (4,2%)','ent'])+
+  '<div class="aloc"><p class="aloc-t">Onde está o dinheiro</p>'+aloc.map(a=>'<div class="bar"><span class="lb">'+a[0]+'</span><span class="t"><i style="width:'+a[1]+'%"></i></span><span class="v">'+a[2]+'</span></div>').join('')+'</div>'+
+  st(['Reserva de emergência','R$ 6.420','21,6% da meta de R$ 29.700.'],['Para completar em um ano','R$ 1.940','por mês, guardando todo mês.'])
+};
+document.querySelector('.hero .ctx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.hero .ctx button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});$('h-tela').innerHTML=HV[b.dataset.h]()});
+$('h-tela').innerHTML=HV.emp();
+
+/* seção pinada */
+const pin=$('pin');
+const pg=linha('p-graf',[{d:E.map(x=>x.s),cor:'#2F5BD3',tr:true,neg:true,revela:true,cls:'s-ori'},{d:R.map(x=>x.s),cor:'#12855A',w:2.5,cls:'s-res'}],{revela:true,ini:0});
+$('p-s1').textContent='Em '+fmt(vE)+' o pró-labore sai antes do repasse do cartão e o caixa fica negativo. Você fica sabendo com '+vE+' dias de antecedência, enquanto ainda dá tempo de agir.';
+$('av-mal-t').textContent='Dia do vermelho em '+vE+' dias';
+$('av-mal-p').textContent=fmt(vE)+': faltam '+brl(-E[vE].s)+'. No pior dia, '+fmt(lowE)+', faltam '+brl(-E[lowE].s)+'.';
+$('av-bem-p').textContent='Pague o pró-labore em '+fmt(24)+', depois do repasse do cartão. A empresa fica no azul o mês todo, com pelo menos '+brl(minR)+'.';
+const sRes=$('p-graf-s1'),rvr=$('p-graf-rvr'),pps=pin.querySelectorAll('.pp');
+let estado=-1;
+function palco(p){
+ const ate=p<.5?Math.round(p/.5*vE):p<.72?vE:Math.min(29,vE+Math.round((p-.72)/.2*(29-vE)));
+ const st=p<.5?0:p<.72?1:2;
+ rvr.setAttribute('transform','scale('+(Math.max(ate,.001)/29)+',1)');
+ const v=(st===2?R:E)[ate].s;
+ $('lt-v').textContent=brl(v);$('lt-d').textContent=(ate===0?'hoje, ':'')+fmt(ate);
+ $('leitura').classList.toggle('neg',v<0);
+ if(st!==estado){estado=st;
+  pps.forEach(x=>x.classList.toggle('on',+x.dataset.s===st));
+  $('av-mal').classList.toggle('on',st>=1);$('av-bem').classList.toggle('on',st===2);
+  sRes.style.opacity=st===2?1:0;$('p-graf-s0').style.opacity=st===2?.35:1;
+ }
+}
+const pinOk=!reduz&&'IntersectionObserver' in window&&window.CSS&&CSS.supports&&CSS.supports('position','sticky');
+if(pinOk){
+ sRes.style.transition='opacity 400ms cubic-bezier(.2,1,.2,1)';$('p-graf-s0').style.transition='opacity 400ms ease';
+ let pend=false;
+ const passo=()=>{pend=false;const r=pin.getBoundingClientRect(),tot=r.height-innerHeight;palco(Math.min(1,Math.max(0,-r.top/(tot||1))))};
+ addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(passo)}},{passive:true});
+ addEventListener('resize',passo);passo();
+}else{
+ pin.classList.add('fim');rvr.setAttribute('transform','scale(1,1)');
+ pps.forEach(x=>x.classList.add('on'));$('av-mal').classList.add('on');$('av-bem').classList.add('on');
+ sRes.style.opacity=1;$('p-graf-s0').style.opacity=.45;
+ $('lt-v').textContent=brl(minR);$('lt-d').textContent='o pior dia, com o plano de resgate';
+}
+
+/* barra do topo opaca ao rolar */
+const barra=$('barra');const topo=()=>{barra.classList.toggle('solida',scrollY>8);const c=scrollY>innerHeight*.8;const b=$('cta-topo');b.classList.toggle('pri',c);b.classList.toggle('sec',!c)};addEventListener('scroll',topo,{passive:true});topo();
+/* menu do celular */
+(()=>{const b=$('menu-b'),m=$('menu-m');const fecha=()=>{m.hidden=true;b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Abrir menu');barra.classList.remove('aberto')};
+b.addEventListener('click',()=>{const abre=m.hidden;m.hidden=!abre;b.setAttribute('aria-expanded',String(abre));b.setAttribute('aria-label',abre?'Fechar menu':'Abrir menu');barra.classList.toggle('aberto',abre)});
+m.querySelectorAll('a').forEach(a=>a.addEventListener('click',fecha));addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){fecha();b.focus()}});
+addEventListener('resize',()=>{if(innerWidth>720)fecha()});})();
+/* lista do plano: fechada no celular, aberta no computador */
+(()=>{const d=$('inclui');if(d&&matchMedia('(max-width:720px)').matches)d.open=false})();
+
+/* exemplo interativo */
+const AJ=t=>'<span class="aj"><button type="button" class="q" aria-label="O que é isso?">?</button><span class="tip" role="tooltip">'+t+'</span></span>';
+const txtModo={emp:'Só as contas da empresa: vendas, fornecedores, folha e impostos.',pes:'Só as suas contas de casa: pró-labore, aluguel, cartão e mercado.',tudo:'Empresa e casa somadas: o seu dinheiro todo, num número só.'};
+const dicas={
+ emp:()=>'Seu pró-labore de '+fmt(15)+' deixa a empresa no vermelho. Pagando em '+fmt(24)+', depois do repasse do cartão, ela fica no azul o mês todo.',
+ pes:()=>'Suas contas pessoais ficam no azul o mês todo. Depois do pró-labore, dá para separar um pouco para a reserva.',
+ tudo:()=>'Somando tudo, o dinheiro acaba em '+fmt(21)+', quando vence a fatura do cartão da empresa. Dá tempo de renegociar ou mudar a data.'
+};
+let modo='emp',sel=0;
+function render(){
+ const d=serie(modo),min=Math.min(0,...d.map(x=>x.s)),max=Math.max(0,...d.map(x=>x.s)),span=max-min||1;
+ const v=d.findIndex(x=>x.s<0),low=d.reduce((a,x,i)=>x.s<d[a].s?i:a,0);
+ $('modo-txt').textContent=txtModo[modo];
+ const V=$('vermelho');V.className='vermelho '+(v>=0?'mal':'bem');
+ V.innerHTML='<p class="rot">Dia do vermelho'+AJ('É o primeiro dia em que o dinheiro previsto fica abaixo de zero. O Antevê soma o que vai entrar e tira o que vai sair, dia a dia.')+'</p>'+
+  (v>=0?'<p class="gr"><b>'+v+'</b><span>dias</span></p><p class="frase">Em '+fmt(v)+' o que vence passa do que entra. Faltam '+brl(-d[v].s)+'. Você ainda tem '+v+' dias para agir.</p>'
+       :'<p class="gr"><b>0</b><span>dias no vermelho</span></p><p class="frase">O dinheiro dá para todas as contas dos próximos 30 dias.</p>');
+ $('dupla').innerHTML='<div><p class="rot">Dinheiro hoje'+AJ('Quanto você tem agora, somando as contas e o caixa que cadastrou.')+'</p><b>'+brl(d[0].s)+'</b></div>'+
+  '<div><p class="rot">Dia mais apertado'+AJ('O dia com menos dinheiro no mês. Se o número for negativo, é quanto vai faltar.')+'</p><b'+(d[low].s<0?' class="sai"':'')+'>'+brl(d[low].s)+'</b><small>'+fmt(low)+'</small></div>';
+ const z=max/span*100;
+ const tick=v=>Math.abs(v)>=1000?(v<0?'−':'')+'R$ '+Math.round(Math.abs(v)/1000)+' mil':brl(v);
+ $('eixo').innerHTML='<span style="top:0%">'+tick(max)+'</span><span style="top:'+z+'%">R$ 0</span>'+(min<0?'<span style="top:100%">'+tick(min)+'</span>':'');
+ $('dias').innerHTML=d.map((x,i)=>{const h=Math.abs(x.s)/span*100,top=x.s>=0?z-h:z;
+  return '<button type="button" class="dia'+(x.s<0?' neg':'')+(i===0?' hoje':'')+'" data-i="'+i+'" aria-pressed="'+(i===sel)+'" aria-label="'+fmt(i)+': saldo '+brl(x.s)+'"><span class="ar"><span class="zl" style="top:calc('+z+'% - 1px)"></span><span class="bar" style="top:'+top+'%;height:max(3px,'+h+'%)"></span></span><span>'+(i===0?'hoje':dt(i).getDate())+'</span></button>'}).join('');
+ detalhe(d);$('dica').textContent=dicas[modo]();
+}
+function detalhe(d){
+ const x=d[sel],ant=sel?d[sel-1].s:x.s-x.it.reduce((t,a)=>t+a[0],0);
+ $('dia-tit').textContent=(sel===0?'Hoje, ':'')+fmt(sel)+': o que entra e o que sai';
+ const ul=$('mov');ul.innerHTML='';
+ const li=(a,b,c)=>{const l=document.createElement('li'),s1=document.createElement('span'),s2=document.createElement('span');s1.textContent=a;s2.textContent=b;if(c)s2.className=c;l.append(s1,s2);ul.append(l)};
+ li('Começa o dia com',brl(ant),'num');
+ x.it.slice().sort((a,b)=>b[0]-a[0]).forEach(a=>li(a[1],(a[0]>0?'+':'')+brl(a[0]),a[0]>0?'e num':'s num'));
+ if(!x.it.length)li('Nada entra nem sai','R$ 0','num');
+ li('Termina o dia com',brl(x.s),'num');
+ const last=ul.lastChild.lastChild;if(x.s<0)last.style.color='var(--sai)';
+}
+document.querySelector('.prev .seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;modo=b.dataset.m;document.querySelectorAll('.prev .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('dias').addEventListener('click',e=>{const b=e.target.closest('.dia');if(!b)return;sel=+b.dataset.i;document.querySelectorAll('.dia').forEach(x=>x.setAttribute('aria-pressed',x===b));detalhe(serie(modo))});
+document.addEventListener('click',e=>{const a=e.target.closest('.aj');document.querySelectorAll('.aj.on').forEach(x=>{if(x!==a)x.classList.remove('on')});if(a)a.classList.toggle('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.aj.on').forEach(x=>x.classList.remove('on'))});
+render();
+$('c15').textContent=dt(15).getDate();$('c24').textContent=dt(24).getDate();$('c24b').textContent=dt(24).getDate();
+
+/* canais */
+const canais=[['Pix','0,49% de taxa',995,'Cai na hora'],['Débito','0,89% de taxa',991,'Cai na hora'],['Crédito em 3x','6,09% de taxa, recebendo na hora',939,'Cai na hora, mas a taxa é maior'],['Marketplace (Mercado Livre)','17% de comissão no anúncio premium',830,'Cai 8 dias depois da entrega']];
+$('canais').innerHTML=canais.map(c=>'<div class="canal"><div class="cn"><b>'+c[0]+'</b><span>'+c[1]+'</span></div><div class="cv"><b>'+brl(c[2])+'</b><span>−'+brl(1000-c[2])+' de taxa</span></div><div class="barra2" aria-hidden="true"><i class="rec" style="width:'+(c[2]/10)+'%"></i><i class="tx" style="width:'+(100-c[2]/10)+'%"></i></div><p class="cq">'+c[3]+'</p></div>').join('');
+$('soma').textContent=brl(canais.reduce((t,c)=>t+c[2],0));
+
+/* para quem */
+const tipos=[
+ ['E-commerce e marketplaces',['Repasse de cada venda já sem comissão e frete','Data em que cada repasse cai, em cada canal','Estoque comprado contra o que entra de verdade'],'Vendeu R$ 12 mil na semana no Mercado Livre? Com a comissão de cerca de 17%, caem perto de R$ 9.960, e só 8 dias depois de cada entrega.','O Antevê mostra quanto cai em cada dia, para você não contar com dinheiro que ainda não chegou.'],
+ ['Loja física',['Maquininha com taxa de débito, crédito e parcelado','Fiado e vendas a prazo com a data de receber','Aluguel, folha e fornecedor no mesmo calendário'],'Dezembro com muita venda parcelada? Você vê agora o buraco de fevereiro, e não em fevereiro.','Cada parcela entra no dia em que cai, com a taxa da sua maquininha.'],
+ ['Serviços e consultoria',['Clientes que pagam no Pix, boleto ou por mês','Quem está atrasado e quanto isso pesa no mês','Pró-labore e impostos sem susto'],'Dois clientes atrasaram? Você vê se o mês ainda fecha e até quando dá para esperar.','Vale para agência, consultoria, clínica, salão, academia e quem cobra por mês.'],
+ ['Infoprodutos e cursos',['Vendas com taxa, parcelamento e prazo de saque','Reembolsos dentro da garantia separados do que já é seu','Anúncios do mês contra o que entra de verdade'],'Lançamento de R$ 30 mil? O Antevê separa o que ainda pode voltar em reembolso do que já dá para gastar.','Assim você não gasta hoje o dinheiro de um reembolso de amanhã.'],
+ ['Restaurante e delivery',['Vendas dos apps de delivery com comissão e prazo','Fornecedores de toda semana e funcionários','Dias fracos e fortes da semana no calendário'],'O app de delivery paga por semana e o fornecedor cobra toda segunda? O Antevê mostra se as datas batem.','Você vê a semana apertada antes dela chegar.'],
+ ['Outro tipo de negócio',['Pix, débito, crédito, boleto e dinheiro, cada um no seu prazo','DAS do MEI lembrado todo mês','Quanto falta para o teto do MEI no ano'],'É MEI e faturou bem este ano? O Antevê avisa quanto falta para o limite de R$ 81 mil antes de você passar.','E mostra quanto dá para tirar para você sem faltar para o negócio.']
+];
+let ti=0;
+function tabs(){
+ $('tabs').innerHTML=tipos.map((t,i)=>'<button type="button" role="tab" id="t'+i+'" aria-controls="tabpanel" aria-selected="'+(i===ti)+'" tabindex="'+(i===ti?0:-1)+'">'+t[0]+'</button>').join('');
+ const t=tipos[ti],p=$('tabpanel');p.setAttribute('aria-labelledby','t'+ti);
+ p.innerHTML='<p class="exemplo">'+t[2]+'<small>'+t[3]+'</small></p><ul class="lista-s">'+t[1].map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ti=+b.id.slice(1);tabs();$('t'+ti).focus()});
+$('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;ti=(ti+(e.key==='ArrowRight'?1:tipos.length-1))%tipos.length;tabs();$('t'+ti).focus()});
+tabs();
+
+/* preço: anual já marcado */
+const cond={mes:'R$ 47 por mês, renovação a cada 30 dias, contando do primeiro pagamento. Cancele quando quiser e a cobrança seguinte não acontece. Você tem 7 dias depois do pagamento para desistir, com o valor todo de volta.',ano:'R$ 394,80 por ano, renovação a cada 12 meses, com aviso 5 dias antes. Cancele quando quiser e a renovação não acontece. Você tem 7 dias depois do pagamento para desistir, com o valor todo de volta.'};
+$('cond').textContent=cond.ano;
+
+const plano=$('seg-plano');
+plano.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;plano.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const a=b.dataset.p==='ano';
+$('valor').innerHTML=a?'R$ 32,90<small>/mês</small>':'R$ 47<small>/mês</small>';
+$('cobra').textContent=a?'R$ 394,80 por ano, à vista. No mensal seriam R$ 564.':'Cerca de R$ 1,57 por dia, cobrado todo mês.';
+$('econ').innerHTML=a?'<b>Você economiza R$ 169,20 por ano.</b>':'Sem fidelidade. Cancele quando quiser.';
+$('cond').textContent=cond[a?'ano':'mes']});
+}
+/* calculadora do dia do vermelho */
+(()=>{const f=document.getElementById('calc-f');if(!f)return;
+const ids=['c-saldo','c-entra','c-sai'],el=ids.map(i=>document.getElementById(i));
+const num=v=>{const d=String(v).replace(/[^0-9]/g,'');return d?parseInt(d,10):0};
+const br=n=>Math.round(n).toLocaleString('pt-BR');
+const conta=()=>{const[sal,ent,sai]=el.map(x=>num(x.value));const g=i=>document.getElementById(i),rot=g('c-rot'),dia=g('c-dia'),det=g('c-det');
+ const gasto=(sai-ent)/30;dia.classList.remove('ok');
+ if(sal<=0){rot.textContent='O saldo já está';dia.textContent='no vermelho hoje';det.innerHTML='O Antevê mostra o que adiar ou antecipar para sair dele.';return}
+ if(gasto<=0){rot.textContent='Com esses números, o saldo';dia.textContent='não fica negativo';dia.classList.add('ok');det.textContent='Entra mais do que sai. Num mês com conta grande no começo, a história pode mudar, e é isso que a conta dia a dia pega.';return}
+ const n=Math.floor(sal/gasto)+1;
+ if(n>90){rot.textContent='Com esses números, o saldo';dia.textContent='aguenta mais de 90 dias';dia.classList.add('ok');det.textContent='Sai um pouco mais do que entra, então vale acompanhar.';return}
+ const d=new Date();d.setDate(d.getDate()+n);
+ rot.textContent='O saldo fica negativo em';
+ dia.textContent=d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
+ const fal=gasto*n-sal;
+ det.innerHTML=d.toLocaleDateString('pt-BR',{weekday:'long'})+', daqui a '+n+(n===1?' dia':' dias')+'. Nesse dia faltam <b>R$ '+br(Math.max(1,fal))+'</b>, e falta mais a cada dia.';};
+el.forEach(x=>{x.addEventListener('input',conta);x.addEventListener('blur',()=>{x.value=br(num(x.value))})});
+conta();})();
+document.addEventListener('click',e=>{if(e.target.closest('.btn.pri')){try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}}});
+(function(){const d=document.getElementById('dock');if(!d||!('IntersectionObserver' in window))return;const vis=new Map();
+const alvos=[document.querySelector('.hero'),document.getElementById('preco'),document.querySelector('.final')].filter(Boolean);
+const io=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.isIntersecting));d.classList.toggle('on',![...vis.values()].some(Boolean))},{threshold:0});
+alvos.forEach(a=>{vis.set(a,true);io.observe(a)})})();
+</script>
+</body>
+</html>
